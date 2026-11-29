@@ -14,7 +14,11 @@
     // Paste the JSON that Admin gives you between the quotes after "const".
     // Every visitor loads this on page open, so cameras stay live for newcomers.
     // Example: const BOBA_LIVE_STATE = {"cam1":"https://...m3u8","twitch":"https://..."};
-    const BOBA_LIVE_STATE = null;
+    const BOBA_LIVE_STATE = {
+      "cam4": "https://vdo.ninja/?view=HYXUhTD",
+      "cam5": "https://vdo.ninja/?view=CtcXRHm",
+      "twitch": "https://www.twitch.tv/b0bbaazz"
+    };
   </script>
   <style>
     :root {
@@ -1205,6 +1209,15 @@
         const iframe = document.createElement("iframe");
         iframe.src = `https://player.twitch.tv/?channel=${encodeURIComponent(channel)}&${parentParams}&muted=true&autoplay=true`;
         iframe.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+        iframe.allowFullscreen = true;
+        return iframe;
+      }
+
+      // vdo.ninja / other webcam links are framed, and their player needs sound allowed
+      if (url.includes("vdo.ninja")) {
+        const iframe = document.createElement("iframe");
+        iframe.src = url;
+        iframe.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture; camera; microphone; display-capture";
         iframe.allowFullscreen = true;
         return iframe;
       }
