@@ -1,126 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BobaStream 🧋 Live Lounge</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-  <!-- Scaledrone Official CDN -->
   <script type="text/javascript" src="https://cdn.scaledrone.com/scaledrone.min.js"></script>
   <style>
     :root {
-      --bg-cream: #1A1614;
-      --card-bg: #241E1A;
-      --card-border: #382F2A;
-      --accent: #E07A5F;
-      --accent-hover: #D0694E;
-      --boba-gold: #F4A261;
-      --boba-tea: #F4EAD4;
-      --text-muted: #A39388;
-      --font-heading: 'Fredoka', cursive, sans-serif;
+      --bg-deep: #160B0F;
+      --crimson: #DA1622;
+      --crimson-dark: #9B1B2B;
+      --rose-milk: #D97B87;
+      --cream-gold: #FDE68A;
+      --milk-tea: #FFF5F7;
+      --text-soft: #F3C6CE;
+      --card-glass: rgba(34, 15, 22, 0.72);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --font-display: 'Montserrat', sans-serif;
+      --font-round: 'Fredoka', cursive, sans-serif;
       --font-body: 'Nunito', sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: var(--bg-cream);
-      color: var(--boba-tea);
-      font-family: var(--font-body);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 1rem 1.5rem;
-      position: relative;
+      color: var(--milk-tea);
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(218, 22, 34, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(217, 123, 135, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(168, 36, 52, 0.45) 0%, transparent 55%),
+        linear-gradient(145deg, #160B0F 0%, #261017 50%, #14090D 100%);
+      background-attachment: fixed;
       overflow-x: hidden;
+      position: relative;
+      padding: 1.1rem 1.5rem 3rem;
+    }
+
+    /* ================= ANIMATED BOBA BACKGROUND LAYER ================= */
+    .boba-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .milk-wave {
+      position: absolute;
+      bottom: -40px;
+      left: -10%;
+      width: 120%;
+      height: 220px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(217, 123, 135, 0.16) 0%, transparent 70%);
+      animation: waveSway 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveSway {
+      0% { transform: translateX(-2%) scaleY(0.95); }
+      100% { transform: translateX(2%) scaleY(1.08); }
+    }
+
+    .tapioca-pearl {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #7C4438 0%, #3A1914 55%, #1B0907 100%);
+      box-shadow:
+        inset -4px -5px 10px rgba(0, 0, 0, 0.7),
+        inset 3px 3px 6px rgba(253, 230, 138, 0.25),
+        0 8px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0.55;
+      animation: pearlRise linear infinite;
+    }
+
+    @keyframes pearlRise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% { opacity: 0.6; }
+      50% { transform: translateY(-55vh) translateX(22px) rotate(180deg) scale(1); }
+      88% { opacity: 0.55; }
+      100% {
+        transform: translateY(-115vh) translateX(-18px) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* ================= LAYOUT & HEADER ================= */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1360px;
+      margin: 0 auto;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
-      position: relative;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.35rem;
+      border-radius: 22px;
+      background: linear-gradient(125deg, rgba(168, 36, 52, 0.85) 0%, rgba(217, 123, 135, 0.45) 60%, rgba(168, 36, 52, 0.85) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(14px);
     }
 
-    .brand { display: flex; align-items: center; gap: 0.6rem; }
-    .brand h1 { font-family: var(--font-heading); font-size: 1.6rem; color: var(--boba-tea); }
-    
-    .badge-live {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      animation: pulse 2s infinite;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+    .mascot-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bobaBounce 3.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes bobaBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    .brand-titles h1 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      line-height: 1.1;
+    }
+
+    .brand-titles span {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cream-gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-live {
+      background: var(--crimson);
+      border: 1.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 16px rgba(218, 22, 34, 0.85);
+      animation: livePulse 1.8s infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 14px rgba(218, 22, 34, 0.8); }
+      50% { transform: scale(1.06); box-shadow: 0 0 24px rgba(253, 230, 138, 0.9); }
+    }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       position: relative;
     }
 
-    .btn-menu-dots {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--boba-tea);
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      font-size: 1.25rem;
+    .nav-pills {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav-pills { display: none; }
+    }
+
+    .nav-pill-btn {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
       font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill-btn.active {
+      background: #FFFFFF;
+      color: var(--crimson-dark);
+      border-color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-menu-dots {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      font-size: 1.3rem;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s, transform 0.1s;
+      transition: transform 0.12s, background 0.15s;
     }
-    .btn-menu-dots:hover { background: #2E2722; }
+    .btn-menu-dots:hover { background: rgba(255, 255, 255, 0.22); }
     .btn-menu-dots:active { transform: scale(0.92); }
 
     .dropdown-menu {
       position: absolute;
-      top: 46px;
+      top: 50px;
       right: 0;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      width: 190px;
+      background: #271118;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      width: 210px;
       padding: 0.5rem;
       display: none;
       flex-direction: column;
       gap: 0.35rem;
       z-index: 100;
     }
-    .dropdown-menu.show { display: flex; }
+    .dropdown-menu.show { display: flex; animation: popIn 0.18s ease-out; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     .dropdown-item {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
       font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--boba-tea);
+      font-weight: 800;
+      color: var(--milk-tea);
       cursor: pointer;
       border: none;
       background: none;
       text-align: left;
+      text-decoration: none;
       transition: background 0.15s;
     }
-    .dropdown-item:hover { background: #2E2722; }
-    .dropdown-item.active { background: #382721; color: var(--accent); }
+    .dropdown-item:hover { background: rgba(217, 123, 135, 0.22); }
+    .dropdown-item.active { background: var(--crimson); color: #FFFFFF; }
 
+    /* ================= VIEWS ================= */
     .view-section { display: none; width: 100%; }
-    .view-section.active { display: block; }
+    .view-section.active { display: block; animation: fadeSlide 0.3s ease; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .main-grid {
       display: grid;
@@ -130,14 +295,16 @@
     @media (max-width: 992px) { .main-grid { grid-template-columns: 1fr; } }
 
     .player-col { display: flex; flex-direction: column; gap: 1.25rem; }
+
     .video-wrapper {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 20px;
+      background: #090406;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border: 2.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
     }
     .video-wrapper iframe, .video-wrapper video {
       width: 100%;
@@ -150,12 +317,13 @@
       position: absolute;
       top: 1rem;
       left: 1rem;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
-      color: #fff;
+      background: rgba(22, 11, 15, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
       font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.4rem 0.8rem;
+      font-weight: 800;
+      padding: 0.4rem 0.9rem;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -163,95 +331,123 @@
       z-index: 10;
     }
 
-    .info-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+    .glass-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
     }
-    .info-title { font-family: var(--font-heading); font-size: 1.35rem; color: var(--boba-tea); }
-    .info-desc { font-size: 0.95rem; color: var(--text-muted); }
+
+    .info-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 0.35rem;
+    }
+
+    .info-desc {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
 
     .reactions-bar {
       position: relative;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 1rem 1.25rem;
+      background: linear-gradient(125deg, rgba(168, 36, 52, 0.65) 0%, rgba(217, 123, 135, 0.35) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      padding: 1rem 1.35rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       user-select: none;
+      backdrop-filter: blur(12px);
     }
 
     .btn-tap {
-      background: #2E2722;
-      border: 1px solid var(--card-border);
-      color: var(--boba-tea);
-      padding: 0.5rem 1rem;
-      border-radius: 12px;
-      font-family: var(--font-heading);
-      font-weight: 700;
+      background: linear-gradient(135deg, #DA1622 0%, #A82434 100%);
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      padding: 0.6rem 1.2rem;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.95rem;
-      transition: transform 0.08s, background 0.1s;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 18px rgba(218, 22, 34, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
     }
-    .btn-tap:active { transform: scale(0.92); background: #382F2A; }
+    .btn-tap:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(218, 22, 34, 0.65); }
+    .btn-tap:active { transform: scale(0.92); }
 
     .floating-reaction {
       position: absolute;
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       pointer-events: none;
       z-index: 999;
-      animation: floatUp 1.2s ease-out forwards;
+      animation: floatUp 1.25s ease-out forwards;
     }
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-110px) scale(1.4) rotate(20deg); opacity: 0; }
+      100% { transform: translateY(-120px) scale(1.45) rotate(22deg); opacity: 0; }
     }
 
+    /* ================= CHAT COLUMN ================= */
     .chat-col {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 22px;
       display: flex;
       flex-direction: column;
-      height: 720px;
+      height: 730px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
     }
+
     .chat-head {
-      padding: 0.9rem 1.25rem;
-      border-bottom: 1px solid var(--card-border);
+      padding: 1rem 1.25rem;
+      background: linear-gradient(125deg, rgba(168, 36, 52, 0.7) 0%, rgba(217, 123, 135, 0.3) 100%);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.2);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .chat-head h3 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--boba-tea); }
+    .chat-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
 
     .user-profile-bar {
-      padding: 0.5rem 1.25rem;
-      background: #1E1916;
-      border-bottom: 1px solid var(--card-border);
+      padding: 0.55rem 1.25rem;
+      background: rgba(0, 0, 0, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.85rem;
     }
+
     .btn-edit-profile {
-      background: none;
-      border: 1px solid var(--card-border);
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
-      color: var(--boba-tea);
+      color: #FFFFFF;
     }
 
     .chat-body {
@@ -260,129 +456,87 @@
       padding: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
+
     .chat-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.6rem;
-      background: #1C1714;
-      padding: 0.65rem 0.85rem;
-      border-radius: 14px;
-      border: 1px solid var(--card-border);
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.7rem 0.9rem;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: popIn 0.2s ease-out;
     }
-    .chat-item.is-host { background: #2A1F1B; border-color: #4A332B; }
-    .user-avatar { font-size: 1.35rem; line-height: 1; }
+    .chat-item.is-host {
+      background: linear-gradient(125deg, rgba(218, 22, 34, 0.28) 0%, rgba(217, 123, 135, 0.18) 100%);
+      border-color: rgba(253, 230, 138, 0.5);
+    }
+
+    .user-avatar { font-size: 1.4rem; line-height: 1; }
     .user-tag {
       font-size: 0.82rem;
       font-weight: 800;
-      color: var(--boba-gold);
+      color: var(--cream-gold);
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
     .badge-label {
-      background: var(--card-border);
-      color: var(--text-muted);
-      font-size: 0.65rem;
-      padding: 0.1rem 0.45rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 0.12rem 0.5rem;
       border-radius: 999px;
+      text-transform: uppercase;
     }
-    .badge-label.host { background: var(--accent); color: #fff; }
-    .msg-body { font-size: 0.9rem; color: var(--boba-tea); margin-top: 0.15rem; word-break: break-word; }
+    .badge-label.host {
+      background: var(--crimson);
+      border: 1px solid #FFFFFF;
+    }
+    .msg-body { font-size: 0.92rem; color: #FFFFFF; margin-top: 0.2rem; word-break: break-word; }
 
     .chat-input-box {
       padding: 0.85rem;
-      border-top: 1px solid var(--card-border);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
       display: flex;
       gap: 0.5rem;
-      background: var(--card-bg);
+      background: rgba(0, 0, 0, 0.3);
     }
     .chat-input-box input {
       flex: 1;
-      background: #161210;
-      border: 1px solid var(--card-border);
-      padding: 0.65rem 0.9rem;
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      padding: 0.68rem 0.95rem;
+      border-radius: 12px;
       font-family: var(--font-body);
       font-size: 0.9rem;
-      color: var(--boba-tea);
+      color: #FFFFFF;
     }
-    .chat-input-box input:focus { outline: none; border-color: var(--boba-gold); }
+    .chat-input-box input:focus { outline: none; border-color: var(--cream-gold); }
     .chat-input-box button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 0 1.1rem;
-      border-radius: 10px;
-      font-weight: 700;
+      background: linear-gradient(135deg, #DA1622 0%, #A82434 100%);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      padding: 0 1.15rem;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    .replays-container {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .replay-player-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    }
-
+    /* ================= REPLAYS & DONATIONS ================= */
+    .replays-container { display: flex; flex-direction: column; gap: 1.5rem; }
     .replay-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 1.25rem;
     }
 
-    .replay-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .replay-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .replay-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #14110F;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      color: #fff;
-    }
-    .replay-duration {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(0,0,0,0.75);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.15rem 0.45rem;
-      border-radius: 6px;
-    }
-
-    .replay-details { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.3rem; }
-    .replay-title { font-family: var(--font-heading); font-size: 1.05rem; color: var(--boba-tea); }
-    .replay-meta { font-size: 0.78rem; color: var(--text-muted); }
-
-    /* ================= DONATION / TIP JAR STYLES ================= */
     .support-wrapper {
       max-width: 1040px;
       margin: 0 auto;
@@ -392,56 +546,35 @@
     }
 
     .support-header-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
+      background: linear-gradient(125deg, rgba(168, 36, 52, 0.75) 0%, rgba(217, 123, 135, 0.38) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 22px;
       padding: 2rem 1.5rem;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    }
-    .support-header-card h2 {
-      font-family: var(--font-heading);
-      font-size: 1.85rem;
-      color: var(--boba-tea);
+      gap: 0.6rem;
+      backdrop-filter: blur(14px);
     }
 
     .donation-cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.25rem;
     }
-    @media (max-width: 900px) {
-      .donation-cards-grid { grid-template-columns: 1fr; }
-    }
 
-    .don-card {
+    .don-card.gcash {
+      background: linear-gradient(145deg, #0747a6 0%, #007dfe 100%);
       color: #ffffff;
       border-radius: 22px;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
-    .don-card:hover { transform: translateY(-2px); }
-
-    .don-card.gcash {
-      background: linear-gradient(145deg, #0747a6 0%, #007dfe 100%);
-    }
-    /* .don-card.gotyme {
-      background: linear-gradient(145deg, #095954 0%, #00a887 100%);
-    }
-    .don-card.maribank {
-      background: linear-gradient(145deg, #bd3e0f 0%, #e85926 100%);
-    } */
 
     .don-card-header {
       display: flex;
@@ -449,69 +582,35 @@
       justify-content: space-between;
       margin-bottom: 1.2rem;
     }
-    .don-brand-title {
-      font-family: var(--font-heading);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
+    .don-brand-title { font-family: var(--font-round); font-size: 1.35rem; font-weight: 700; }
     .don-badge {
       background: rgba(255, 255, 255, 0.22);
       font-size: 0.68rem;
       font-weight: 800;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
-      letter-spacing: 0.05em;
     }
-
     .don-info-block {
       background: rgba(0, 0, 0, 0.22);
-      backdrop-filter: blur(8px);
       border-radius: 14px;
       padding: 0.8rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
       margin-bottom: 0.65rem;
-      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .don-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.85;
-      font-weight: 700;
-    }
-    .don-value {
-      font-size: 1.15rem;
-      font-family: var(--font-heading);
-      letter-spacing: 0.03em;
-    }
+    .don-label { font-size: 0.7rem; text-transform: uppercase; opacity: 0.85; font-weight: 700; display: block; }
+    .don-value { font-size: 1.15rem; font-family: var(--font-round); }
 
     .btn-don-qr {
       width: 100%;
       margin-top: 0.5rem;
-      padding: 0.8rem;
+      padding: 0.85rem;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 0.9rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      transition: background 0.15s, transform 0.08s;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
     }
-    .btn-don-qr:hover { background: rgba(255, 255, 255, 0.32); }
-    .btn-don-qr:active { transform: scale(0.97); }
 
-    /* Collapsible QR Drawer inside the card */
     .qr-drawer {
       max-height: 0;
       opacity: 0;
@@ -520,82 +619,47 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
       gap: 0.6rem;
     }
-    .qr-drawer.open {
-      max-height: 480px;
-      opacity: 1;
-      margin-top: 1.2rem;
-    }
-    .qr-white-frame {
-      background: #ffffff;
-      padding: 0.75rem;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      display: inline-flex;
-      max-width: 100%;
-    }
-    .qr-white-frame img {
-      width: 100%;
-      max-width: 220px;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-    }
-    .qr-tip-text {
-      font-size: 0.76rem;
-      opacity: 0.9;
-      line-height: 1.35;
-    }
+    .qr-drawer.open { max-height: 480px; opacity: 1; margin-top: 1.2rem; }
+    .qr-white-frame { background: #ffffff; padding: 0.75rem; border-radius: 16px; }
+    .qr-white-frame img { width: 100%; max-width: 220px; display: block; border-radius: 8px; }
 
-    /* Tea Sips Perks */
     .perks-shelf {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
     }
-    @media (max-width: 650px) {
-      .perks-shelf { grid-template-columns: 1fr; }
-    }
-    .perk-box {
-      background: #1A1513;
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .perk-title {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      color: var(--boba-gold);
-    }
-    .perk-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
+    @media (max-width: 650px) { .perks-shelf { grid-template-columns: 1fr; } }
 
+    .perk-box {
+      background: var(--card-glass);
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.25rem;
+    }
+    .perk-title { font-family: var(--font-display); font-size: 1rem; color: var(--cream-gold); margin-bottom: 0.35rem; display: block; }
+    .perk-desc { font-size: 0.85rem; color: var(--text-soft); }
+
+    /* ================= MODAL ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
+      background: rgba(12, 5, 8, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 1000;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
     }
     .modal-content {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--boba-tea);
-      border-radius: 20px;
+      background: #271118;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      border-radius: 22px;
       padding: 1.5rem;
       width: 90%;
-      max-width: 380px;
+      max-width: 390px;
       display: flex;
       flex-direction: column;
       gap: 1rem;
@@ -606,6 +670,7 @@
       gap: 0.5rem;
       font-size: 1.6rem;
       text-align: center;
+      margin-top: 0.4rem;
     }
     .avatar-opt {
       cursor: pointer;
@@ -613,291 +678,229 @@
       border-radius: 10px;
       border: 2px solid transparent;
     }
-    .avatar-opt.selected { border-color: var(--accent); background: #382721; }
+    .avatar-opt.selected { border-color: var(--cream-gold); background: rgba(218, 22, 34, 0.35); }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand">
-      <span style="font-size: 1.6rem;">🧋</span>
-      <h1 id="brandTitle">BobaStream</h1>
-      <span class="badge-live" id="liveBadge">LIVE</span>
-    </div>
+  <!-- Animated Boba Pearls Background -->
+  <div class="boba-bg-layer" id="bobaBgLayer">
+    <div class="milk-wave"></div>
+  </div>
 
-    <div class="header-actions">
-      <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">
-        Enjoy the tea! ✨
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="mascot-box" aria-hidden="true">
+          <svg width="30" height="38" viewBox="0 0 80 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M45 32 L54 7 L62 10 L53 33 Z" fill="#9E5B40" stroke="#3B1D14" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M18 34 L62 34 L55 92 C54.5 96, 51 98, 47 98 L33 98 C29 98, 25.5 96, 25 92 Z" fill="#E6C39C" stroke="#3B1D14" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M20 44 C30 48, 50 40, 60 44 L55 92 C54.5 96, 51 98, 47 98 L33 98 C29 98, 25.5 96, 25 92 Z" fill="#D5A675"/>
+            <rect x="14" y="28" width="52" height="8" rx="4" fill="#F5E6D3" stroke="#3B1D14" stroke-width="3"/>
+            <circle cx="32" cy="90" r="4.5" fill="#2E150E"/>
+            <circle cx="41" cy="91" r="4.8" fill="#2E150E"/>
+            <circle cx="49" cy="89" r="4.3" fill="#2E150E"/>
+            <circle cx="34" cy="63" r="2.4" fill="#3B1D14"/>
+            <circle cx="46" cy="63" r="2.4" fill="#3B1D14"/>
+            <path d="M38 65 Q40 68 42 65" stroke="#3B1D14" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1 id="brandTitle">BOBA'S STREAM</h1>
+          <span>24/7 Chill Lounge &amp; Live Hub</span>
+        </div>
+        <span class="badge-live" id="liveBadge">LIVE</span>
       </div>
 
-      <button class="btn-menu-dots" id="btnMenuDots" title="Menu">⋮</button>
+      <div class="header-actions">
+        <div class="nav-pills">
+          <button class="nav-pill-btn active" id="pillLive" onclick="switchSubView('live')">🔴 Live</button>
+          <button class="nav-pill-btn" id="pillReplays" onclick="switchSubView('replays')">🎬 Replays</button>
+          <button class="nav-pill-btn" id="pillSupport" onclick="switchSubView('support')">💖 Tip Jar</button>
+        </div>
 
-      <div class="dropdown-menu" id="navDropdown">
-        <button class="dropdown-item active" id="tabLive">
-          <span>🔴</span> Live Section
-        </button>
-        <button class="dropdown-item" id="tabReplays">
-          <span>🎬</span> Live Replays
-        </button>
-        <button class="dropdown-item" id="tabSupport">
-          <span>💖</span> Tip Jar & Donations
-        </button>
+        <button class="btn-menu-dots" id="btnMenuDots" title="Menu">⋮</button>
+
+        <div class="dropdown-menu" id="navDropdown">
+          <button class="dropdown-item active" id="tabLive"><span>🔴</span> Live Section</button>
+          <button class="dropdown-item" id="tabReplays"><span>🎬</span> Live Replays</button>
+          <button class="dropdown-item" id="tabSupport"><span>💖</span> Tip Jar &amp; Donations</button>
+          <a href="/admin" class="dropdown-item"><span>🔐</span> Admin Studio</a>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- ================= SUB-WEB 1: LIVE SECTION ================= -->
-  <section class="view-section active" id="sectionLive">
-    <div class="main-grid">
-      <div class="player-col">
-        <div class="video-wrapper">
-          <div class="stream-overlay-pill">
-            <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#4EBA6F;"></span>
-            <span id="viewerCountDisplay">1 Viewer</span>
+    <!-- ================= SUB-WEB 1: LIVE SECTION ================= -->
+    <section class="view-section active" id="sectionLive">
+      <div class="main-grid">
+        <div class="player-col">
+          <div class="video-wrapper">
+            <div class="stream-overlay-pill">
+              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#4EBA6F;"></span>
+              <span id="viewerCountDisplay">1 Viewer</span>
+            </div>
+            <div id="twitch-embed" style="width: 100%; height: 100%; display: block;"></div>
+            <iframe id="liveIframePlayer" src="" style="display:none;" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+            <video id="liveHlsVideo" controls autoplay playsinline style="display:none;"></video>
           </div>
 
-          <!-- Cross-Platform Twitch Container -->
-          <div id="twitch-embed" style="width: 100%; height: 100%; display: block;"></div>
-
-          <iframe id="liveIframePlayer" src="" style="display:none;" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
-          <video id="liveHlsVideo" controls autoplay playsinline style="display:none;"></video>
-        </div>
-
-        <div class="info-card">
-          <h2 class="info-title" id="roomTitleDisplay">Obobatea Live 🧋</h2>
-          <p class="info-desc" id="roomDescDisplay">Connecting to live feed...</p>
-        </div>
-
-        <div class="reactions-bar" id="reactionsContainer">
-          <span style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted);">Spam tap reactions! 🧋✨</span>
-          <button id="btnTapSip" class="btn-tap">
-            <span>🧋</span> <span id="tapCountDisplay">0</span> Chill Sips
-          </button>
-        </div>
-      </div>
-
-      <!-- Live Lounge Chat -->
-      <div class="chat-col">
-        <div class="chat-head">
-          <h3>Boba Lounge Chat</h3>
-          <span id="chatStatusPill" style="font-size: 0.75rem; background: #382721; color: var(--boba-gold); padding: 0.2rem 0.5rem; border-radius: 999px; font-weight: 700;">Connecting...</span>
-        </div>
-
-        <div class="user-profile-bar">
-          <div>Chatting as: <strong id="lblProfilePreview" style="color: var(--boba-gold);">🧋 ChillSipper</strong></div>
-          <button class="btn-edit-profile" id="btnOpenModal">Change Name/Icon</button>
-        </div>
-
-        <div class="chat-body" id="audienceChatBody"></div>
-
-        <div class="chat-input-box">
-          <input type="text" id="audienceChatInput" placeholder="Send a message to the lounge..." maxlength="180">
-          <button id="btnAudienceSend">Send</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SUB-WEB 2: LIVE REPLAYS ================= -->
-  <section class="view-section" id="sectionReplays">
-    <div class="replays-container">
-      <div class="replay-player-card">
-        <h2 style="font-family: var(--font-heading); font-size: 1.35rem;" id="activeReplayTitle">🎬 Stream Replay Archive</h2>
-        <div class="video-wrapper">
-          <iframe id="replayIframePlayer" src="" allow="autoplay; fullscreen; encrypted-media" style="background:#000;"></iframe>
-        </div>
-        <p style="font-size: 0.9rem; color: var(--text-muted);" id="activeReplayDesc">Select any past broadcast below to rewatch the session.</p>
-      </div>
-
-      <h3 style="font-family: var(--font-heading); font-size: 1.2rem;">Past Broadcasts</h3>
-      <div class="replay-grid" id="replayGridList">
-        <p style="font-size: 0.85rem; color: var(--text-muted);" id="noReplaysMsg">Past broadcasts shelf ready.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SUB-WEB 3: DONATION / TIP JAR ================= -->
-  <section class="view-section" id="sectionSupport">
-    <div class="support-wrapper">
-      
-      <div class="support-header-card">
-        <span style="font-size: 2.4rem;">🧋✨</span>
-        <h2>Support the Stream Lounge</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 540px;">
-          Hello Chat! Just for Donation. Any Tips help support the continuous 24/7 stream server, equipment, and cold drinks. Tap <strong>Open QR</strong> on any payment channel below to scan and tip! Thank you so much chat! Any amount will do.
-        </p>
-      </div>
-
-      <div class="donation-cards-grid">
-        
-        <!-- GCash Card -->
-        <div class="don-card gcash">
-          <div>
-            <div class="don-card-header">
-              <div class="don-brand-title">
-                <span>💙</span> GCash
-              </div>
-              <span class="don-badge">INSTAPAY QR</span>
-            </div>
-
-            <div class="don-info-block">
-              <span class="don-label">Account Name</span>
-              <span class="don-value">TH*****Y JO***A H.</span>
-            </div>
-
-            <div class="don-info-block">
-              <span class="don-label">Mobile Number</span>
-              <span class="don-value">095* *** ****</span>
-            </div>
+          <div class="glass-card">
+            <h2 class="info-title" id="roomTitleDisplay">Obobatea Live 🧋</h2>
+            <p class="info-desc" id="roomDescDisplay">Welcome to Boba's Stream! Grab a cup and hang out in chat.</p>
           </div>
 
-          <div>
-            <button class="btn-don-qr" onclick="toggleQr('gcashQrDrawer', this)">
-              <span>📷</span> <span>Open QR</span>
+          <div class="reactions-bar" id="reactionsContainer">
+            <span style="font-size: 0.92rem; font-weight: 800; color: #FFFFFF;">Send floating boba pearls to the lounge! 🧋✨</span>
+            <button id="btnTapSip" class="btn-tap">
+              <span>🧋</span> <span id="tapCountDisplay">0</span> Chill Sips
             </button>
-
-            <!-- Collapsible QR Drawer with your uploaded image -->
-            <div class="qr-drawer" id="gcashQrDrawer">
-              <div class="qr-white-frame">
-                <img src="gcash_qr.jpg" alt="GCash QR Code">
-              </div>
-              <span class="qr-tip-text">Scan with GCash or any InstaPay app</span>
-            </div>
           </div>
         </div>
 
-        <!-- GoTyme Card
-        <div class="don-card gotyme">
-          <div>
-            <div class="don-card-header">
-              <div class="don-brand-title">
-                <span>💎</span> GoTyme Bank
-              </div>
-              <span class="don-badge">INSTAPAY QR</span>
-            </div>
-
-            <div class="don-info-block">
-              <span class="don-label">Account Name</span>
-              <span class="don-value">TH*****Y JO***A H.</span>
-            </div>
-
-            <div class="don-info-block">
-              <span class="don-label">Account Number</span>
-              <span class="don-value">•••••••• 5630</span>
-            </div>
+        <!-- Live Lounge Chat -->
+        <div class="chat-col">
+          <div class="chat-head">
+            <h3>Boba Lounge Chat</h3>
+            <span id="chatStatusPill" style="font-size: 0.72rem; background: rgba(0,0,0,0.35); color: var(--cream-gold); padding: 0.22rem 0.6rem; border-radius: 999px; font-weight: 800;">Connecting...</span>
           </div>
 
-          <div>
-            <button class="btn-don-qr" onclick="toggleQr('gotymeQrDrawer', this)">
-              <span>📷</span> <span>Open QR</span>
-            </button> -->
-
-            <!-- Collapsible QR Drawer with your uploaded image -->
-            <!-- <div class="qr-drawer" id="gotymeQrDrawer">
-              <div class="qr-white-frame">
-                <img src="gotyme_qr.jpg" alt="GoTyme Bank QR Code">
-              </div>
-              <span class="qr-tip-text">Scan with GoTyme Bank or any InstaPay banking app</span>
-            </div>
-          </div>
-        </div> -->
-
-        <!-- MariBank Card -->
-        <!-- <div class="don-card maribank">
-          <div>
-            <div class="don-card-header">
-              <div class="don-brand-title">
-                <span>🧡</span> MariBank
-              </div>
-              <span class="don-badge">INSTAPAY QR</span>
-            </div>
-
-            <div class="don-info-block">
-              <span class="don-label">Account Name</span>
-              <span class="don-value">TH*****Y JO***A H.</span>
-            </div>
-
-            <div class="don-info-block">
-              <span class="don-label">Account Number</span>
-              <span class="don-value">•••• 0951</span>
-            </div>
+          <div class="user-profile-bar">
+            <div>Chatting as: <strong id="lblProfilePreview" style="color: var(--cream-gold);">🧋 ChillSipper</strong></div>
+            <button class="btn-edit-profile" id="btnOpenModal">Edit Icon</button>
           </div>
 
-          <div>
-            <button class="btn-don-qr" onclick="toggleQr('maribankQrDrawer', this)">
-              <span>📷</span> <span>Open QR</span>
-            </button> -->
+          <div class="chat-body" id="audienceChatBody"></div>
 
-            <!-- Collapsible QR Drawer with your uploaded image -->
-            <!-- <div class="qr-drawer" id="maribankQrDrawer">
-              <div class="qr-white-frame">
-                <img src="maribank_qr.jpg" alt="MariBank QR Code">
-              </div>
-              <span class="qr-tip-text">Scan with MariBank, ShopeePay, or any InstaPay app</span>
-            </div>
+          <div class="chat-input-box">
+            <input type="text" id="audienceChatInput" placeholder="Send a message to chat..." maxlength="180" />
+            <button id="btnAudienceSend">Send</button>
           </div>
-        </div> -->
-
-      </div>
-
-      <!-- Perks Shelf -->
-      <div class="perks-shelf">
-        <div class="perk-box">
-          <span class="perk-title">🧋 ₱50 Boba Pearl</span>
-          <p class="perk-desc">Adds tapioca fuel to the broadcast and gets a live shoutout in lounge chat!</p>
-        </div>
-        <div class="perk-box">
-          <span class="perk-title">🍵 ₱150 Fresh Milk Tea</span>
-          <p class="perk-desc">Covers cold drinks and refreshments during long late-night sessions.</p>
-        </div>
-        <div class="perk-box">
-          <span class="perk-title">🚀 ₱300+ Server Supporter</span>
-          <p class="perk-desc">Directly covers monthly cloud streaming encoding bandwidth.</p>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ================= SUB-WEB 2: LIVE REPLAYS ================= -->
+    <section class="view-section" id="sectionReplays">
+      <div class="replays-container">
+        <div class="glass-card" style="display:flex; flex-direction:column; gap:1rem;">
+          <h2 class="info-title" id="activeReplayTitle">🎬 Stream Replay Archive</h2>
+          <div class="video-wrapper">
+            <iframe id="replayIframePlayer" src="" allow="autoplay; fullscreen; encrypted-media" style="background:#000;"></iframe>
+          </div>
+          <p class="info-desc" id="activeReplayDesc">Select any past broadcast below to rewatch the session.</p>
+        </div>
+
+        <h3 style="font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase;">Past Broadcasts</h3>
+        <div class="replay-grid" id="replayGridList">
+          <p style="font-size: 0.9rem; color: var(--text-soft);">Past broadcasts shelf ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SUB-WEB 3: DONATION / TIP JAR ================= -->
+    <section class="view-section" id="sectionSupport">
+      <div class="support-wrapper">
+        <div class="support-header-card">
+          <span style="font-size: 2.5rem;">🧋✨</span>
+          <h2 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; text-transform: uppercase;">Support the Stream Lounge</h2>
+          <p style="color: var(--text-soft); font-size: 0.95rem; max-width: 560px;">
+            Any tips help keep the 24/7 stream server, encoding hardware, and iced milk tea running! Tap <strong>Open QR</strong> below to scan via GCash or InstaPay.
+          </p>
+        </div>
+
+        <div class="donation-cards-grid">
+          <div class="don-card gcash">
+            <div>
+              <div class="don-card-header">
+                <div class="don-brand-title">💙 GCash</div>
+                <span class="don-badge">INSTAPAY QR</span>
+              </div>
+              <div class="don-info-block">
+                <span class="don-label">Account Name</span>
+                <span class="don-value">TH*****Y JO***A H.</span>
+              </div>
+              <div class="don-info-block">
+                <span class="don-label">Mobile Number</span>
+                <span class="don-value">095* *** ****</span>
+              </div>
+            </div>
+            <div>
+              <button class="btn-don-qr" onclick="toggleQr('gcashQrDrawer', this)">📷 Open QR</button>
+              <div class="qr-drawer" id="gcashQrDrawer">
+                <div class="qr-white-frame">
+                  <img src="gcash_qr.jpg" alt="GCash QR Code" />
+                </div>
+                <span style="font-size:0.78rem; opacity:0.9;">Scan with GCash or any InstaPay app</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="perks-shelf">
+          <div class="perk-box">
+            <span class="perk-title">🧋 ₱50 Boba Pearl</span>
+            <p class="perk-desc">Adds tapioca fuel to the broadcast and gets a live shoutout in lounge chat!</p>
+          </div>
+          <div class="perk-box">
+            <span class="perk-title">🍵 ₱150 Fresh Milk Tea</span>
+            <p class="perk-desc">Covers cold drinks and refreshments during long late-night sessions.</p>
+          </div>
+          <div class="perk-box">
+            <span class="perk-title">🚀 ₱300+ Server Supporter</span>
+            <p class="perk-desc">Directly covers monthly cloud streaming encoding bandwidth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- Profile Edit Modal -->
   <div class="modal-overlay" id="profileModal">
     <div class="modal-content">
-      <h3 style="font-family: var(--font-heading); font-size: 1.2rem;">Choose Nickname & Icon</h3>
-      
+      <h3 style="font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase;">Choose Nickname &amp; Icon</h3>
       <div>
-        <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Your Nickname:</label>
-        <input type="text" id="modalNameInput" style="width: 100%; padding: 0.6rem; border-radius: 8px; border: 1px solid var(--card-border); background: #161210; color: var(--boba-tea); margin-top: 0.25rem; font-family: var(--font-body);" maxlength="20">
+        <label style="font-size: 0.78rem; font-weight: 800; color: var(--text-soft);">Your Nickname:</label>
+        <input type="text" id="modalNameInput" style="width: 100%; padding: 0.65rem; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.35); color: #FFFFFF; margin-top: 0.3rem;" maxlength="20" />
       </div>
-
       <div>
-        <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">Choose Your Icon:</label>
+        <label style="font-size: 0.78rem; font-weight: 800; color: var(--text-soft);">Choose Your Icon:</label>
         <div class="avatar-grid" id="avatarPickerGrid">
-          <span class="avatar-opt">🧋</span>
-          <span class="avatar-opt">🍵</span>
-          <span class="avatar-opt">🍓</span>
-          <span class="avatar-opt">✨</span>
-          <span class="avatar-opt">🍡</span>
-          <span class="avatar-opt">🌸</span>
-          <span class="avatar-opt">🍧</span>
-          <span class="avatar-opt">🧸</span>
-          <span class="avatar-opt">🐱</span>
-          <span class="avatar-opt">💖</span>
-          <span class="avatar-opt">⭐</span>
-          <span class="avatar-opt">☕</span>
+          <span class="avatar-opt">🧋</span><span class="avatar-opt">🍵</span><span class="avatar-opt">🍓</span>
+          <span class="avatar-opt">✨</span><span class="avatar-opt">🍡</span><span class="avatar-opt">🌸</span>
+          <span class="avatar-opt">🍧</span><span class="avatar-opt">🧸</span><span class="avatar-opt">🐱</span>
+          <span class="avatar-opt">💖</span><span class="avatar-opt">⭐</span><span class="avatar-opt">☕</span>
         </div>
       </div>
-
-      <button id="btnSaveProfile" style="background: var(--accent); color: white; border: none; padding: 0.75rem; border-radius: 10px; font-weight: 700; cursor: pointer;">Save Profile</button>
+      <button id="btnSaveProfile" style="background: var(--crimson); color: white; border: 1.5px solid #fff; padding: 0.75rem; border-radius: 12px; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; cursor: pointer;">Save Profile</button>
     </div>
   </div>
 
   <script>
-    // --- Navigation & Dropdown Setup ---
+    // Spawn floating animated tapioca pearls across background
+    (function spawnPearls() {
+      const layer = document.getElementById("bobaBgLayer");
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement("div");
+        p.className = "tapioca-pearl";
+        const size = Math.floor(Math.random() * 26) + 14;
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        p.style.left = (Math.random() * 98) + "%";
+        p.style.animationDuration = (Math.random() * 14 + 12) + "s";
+        p.style.animationDelay = (-Math.random() * 20) + "s";
+        layer.appendChild(p);
+      }
+    })();
+
     const btnMenuDots = document.getElementById("btnMenuDots");
     const navDropdown = document.getElementById("navDropdown");
     const tabLive = document.getElementById("tabLive");
     const tabReplays = document.getElementById("tabReplays");
     const tabSupport = document.getElementById("tabSupport");
+    const pillLive = document.getElementById("pillLive");
+    const pillReplays = document.getElementById("pillReplays");
+    const pillSupport = document.getElementById("pillSupport");
     const sectionLive = document.getElementById("sectionLive");
     const sectionReplays = document.getElementById("sectionReplays");
     const sectionSupport = document.getElementById("sectionSupport");
@@ -907,53 +910,41 @@
       e.stopPropagation();
       navDropdown.classList.toggle("show");
     });
-
-    document.addEventListener("click", () => {
-      navDropdown.classList.remove("show");
-    });
+    document.addEventListener("click", () => navDropdown.classList.remove("show"));
 
     tabLive.addEventListener("click", () => switchSubView("live"));
     tabReplays.addEventListener("click", () => switchSubView("replays"));
     tabSupport.addEventListener("click", () => switchSubView("support"));
 
     function switchSubView(view) {
-      sectionLive.classList.remove("active");
-      sectionReplays.classList.remove("active");
-      sectionSupport.classList.remove("active");
-      tabLive.classList.remove("active");
-      tabReplays.classList.remove("active");
-      tabSupport.classList.remove("active");
+      [sectionLive, sectionReplays, sectionSupport].forEach(el => el.classList.remove("active"));
+      [tabLive, tabReplays, tabSupport, pillLive, pillReplays, pillSupport].forEach(el => el && el.classList.remove("active"));
 
       if (view === "live") {
         sectionLive.classList.add("active");
         tabLive.classList.add("active");
+        pillLive.classList.add("active");
         liveBadge.innerText = "LIVE";
-        liveBadge.style.background = "var(--accent)";
-        liveBadge.style.color = "#fff";
       } else if (view === "replays") {
         sectionReplays.classList.add("active");
         tabReplays.classList.add("active");
+        pillReplays.classList.add("active");
         liveBadge.innerText = "REPLAYS";
-        liveBadge.style.background = "var(--boba-tea)";
-        liveBadge.style.color = "#1A1614";
       } else if (view === "support") {
         sectionSupport.classList.add("active");
         tabSupport.classList.add("active");
+        pillSupport.classList.add("active");
         liveBadge.innerText = "DONATE";
-        liveBadge.style.background = "var(--boba-gold)";
-        liveBadge.style.color = "#1A1614";
       }
       navDropdown.classList.remove("show");
     }
 
-    // --- QR Drawer Toggle Handler ---
     function toggleQr(drawerId, btnElement) {
       const drawer = document.getElementById(drawerId);
       const isOpen = drawer.classList.toggle("open");
-      btnElement.innerHTML = isOpen ? "<span>✖</span> <span>Hide QR</span>" : "<span>📷</span> <span>Open QR</span>";
+      btnElement.innerHTML = isOpen ? "✖ Hide QR" : "📷 Open QR";
     }
 
-    // --- Live Stream Elements ---
     const liveIframePlayer = document.getElementById("liveIframePlayer");
     const liveHlsVideo = document.getElementById("liveHlsVideo");
     const roomTitleDisplay = document.getElementById("roomTitleDisplay");
@@ -962,13 +953,11 @@
     const tapCountDisplay = document.getElementById("tapCountDisplay");
     const btnTapSip = document.getElementById("btnTapSip");
     const reactionsContainer = document.getElementById("reactionsContainer");
-
     const audienceChatBody = document.getElementById("audienceChatBody");
     const audienceChatInput = document.getElementById("audienceChatInput");
     const btnAudienceSend = document.getElementById("btnAudienceSend");
     const chatStatusPill = document.getElementById("chatStatusPill");
 
-    // Profile Elements
     const profileModal = document.getElementById("profileModal");
     const btnOpenModal = document.getElementById("btnOpenModal");
     const btnSaveProfile = document.getElementById("btnSaveProfile");
@@ -976,7 +965,6 @@
     const avatarPickerGrid = document.getElementById("avatarPickerGrid");
     const lblProfilePreview = document.getElementById("lblProfilePreview");
 
-    // Profile State
     let myName = localStorage.getItem("boba_nick");
     let myAvatar = localStorage.getItem("boba_avatar") || "🧋";
 
@@ -986,11 +974,7 @@
       localStorage.setItem("boba_nick", myName);
       localStorage.setItem("boba_avatar", myAvatar);
     }
-    updateProfileUI();
-
-    function updateProfileUI() {
-      lblProfilePreview.innerText = `${myAvatar} ${myName}`;
-    }
+    lblProfilePreview.innerText = `${myAvatar} ${myName}`;
 
     btnOpenModal.addEventListener("click", () => {
       modalNameInput.value = myName;
@@ -1013,7 +997,7 @@
       if (trimmed) myName = trimmed;
       localStorage.setItem("boba_nick", myName);
       localStorage.setItem("boba_avatar", myAvatar);
-      updateProfileUI();
+      lblProfilePreview.innerText = `${myAvatar} ${myName}`;
       profileModal.style.display = "none";
     });
 
@@ -1021,69 +1005,45 @@
       if (e.target === profileModal) profileModal.style.display = "none";
     });
 
-    // --- Universal Cross-Platform Twitch Embed (PC, iPhone, iPad, Android) ---
     function initTwitchPlayer(channelName = "b0bbaazz") {
       const twitchContainer = document.getElementById("twitch-embed");
       if (!twitchContainer) return;
-
       const currentHost = window.location.hostname || "localhost";
-      const domains = [
-        currentHost,
-        "thim.site",
-        "bbbxxx.rea65048.workers.dev",
-        "localhost",
-        "127.0.0.1"
-      ];
-      const uniqueParents = [...new Set(domains)].filter(Boolean);
-      const parentParams = uniqueParents.map(d => `parent=${encodeURIComponent(d)}`).join("&");
+      const domains = [currentHost, "thim.site", "bbbxxx.rea65048.workers.dev", "localhost", "127.0.0.1"];
+      const parentParams = [...new Set(domains)].filter(Boolean).map(d => `parent=${encodeURIComponent(d)}`).join("&");
 
       twitchContainer.innerHTML = `
         <iframe
           src="https://player.twitch.tv/?channel=${encodeURIComponent(channelName)}&${parentParams}&muted=true&autoplay=true"
-          height="100%"
-          width="100%"
-          allowfullscreen="true"
-          webkitallowfullscreen="true"
-          mozallowfullscreen="true"
+          height="100%" width="100%" allowfullscreen="true"
           allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-          playsinline
-          style="width: 100%; height: 100%; border: none; display: block;"
-        ></iframe>
-      `;
+          playsinline style="width: 100%; height: 100%; border: none; display: block;">
+        </iframe>`;
     }
 
-    // --- Stream Persistence on Refresh ---
     let currentStreamUrl = localStorage.getItem("boba_active_url") || "";
     const cachedTitle = localStorage.getItem("boba_room_title");
     const cachedDesc = localStorage.getItem("boba_room_desc");
 
-    if (currentStreamUrl) {
-      loadVideoUrl(currentStreamUrl);
-    } else {
-      initTwitchPlayer("b0bbaazz");
-    }
+    if (currentStreamUrl) loadVideoUrl(currentStreamUrl);
+    else initTwitchPlayer("b0bbaazz");
 
     if (cachedTitle) roomTitleDisplay.innerText = cachedTitle;
     if (cachedDesc) roomDescDisplay.innerText = cachedDesc;
 
     function loadVideoUrl(url) {
       if (!url) return;
-      
       const twitchEmbed = document.getElementById("twitch-embed");
 
-      // 1. Twitch stream handling for PC & Mobile
       if (url.includes("twitch.tv")) {
         twitchEmbed.style.display = "block";
         liveIframePlayer.style.display = "none";
         liveHlsVideo.style.display = "none";
-
         const channelMatch = url.match(/twitch\.tv\/([a-zA-Z0-9_]+)/);
-        const channel = channelMatch ? channelMatch[1] : "b0bbaazz";
-        initTwitchPlayer(channel);
+        initTwitchPlayer(channelMatch ? channelMatch[1] : "b0bbaazz");
         return;
       }
 
-      // 2. Normal .m3u8 video feeds
       if (url.includes(".m3u8")) {
         twitchEmbed.style.display = "none";
         liveIframePlayer.style.display = "none";
@@ -1092,28 +1052,23 @@
           const hls = new Hls();
           hls.loadSource(url);
           hls.attachMedia(liveHlsVideo);
-        } else if (liveHlsVideo.canPlayType('application/vnd.apple.mpegurl')) {
+        } else if (liveHlsVideo.canPlayType("application/vnd.apple.mpegurl")) {
           liveHlsVideo.src = url;
         }
       } else {
-        // 3. YouTube / standard embed iframes
         twitchEmbed.style.display = "none";
         liveHlsVideo.style.display = "none";
         liveIframePlayer.style.display = "block";
-        if (liveIframePlayer.src !== url) {
-          liveIframePlayer.src = url;
-        }
+        if (liveIframePlayer.src !== url) liveIframePlayer.src = url;
       }
     }
 
-    // --- Scaledrone WebSocket Engine ---
     const SCALEDRONE_CHANNEL_ID = "YcmXVUcwZvg4FVv1";
     const roomName = "observable-bobastream_lounge";
     let drone = null;
     let droneRoom = null;
     const audienceMsgIds = new Set();
 
-    // Restore cached chat history
     const savedChat = JSON.parse(localStorage.getItem("boba_chat_history") || "[]");
     savedChat.forEach(msg => {
       audienceMsgIds.add(msg.id);
@@ -1124,7 +1079,6 @@
     function initScaledrone() {
       const DroneConstructor = window.Scaledrone || window.ScaleDrone;
       if (!DroneConstructor) {
-        console.error("Scaledrone script not loaded yet.");
         chatStatusPill.innerText = "Script Error";
         return;
       }
@@ -1133,40 +1087,30 @@
         data: { name: myName, avatar: myAvatar }
       });
 
-      drone.on('open', error => {
+      drone.on("open", error => {
         if (error) {
-          console.error("Drone open error:", error);
           chatStatusPill.innerText = "Offline";
-          chatStatusPill.style.background = "#4A2626";
-          chatStatusPill.style.color = "#FF9B9B";
           return;
         }
-
         chatStatusPill.innerText = "Active";
         chatStatusPill.style.background = "#1B3822";
         chatStatusPill.style.color = "#72E28B";
 
         droneRoom = drone.subscribe(roomName);
 
-        droneRoom.on('open', err => {
-          if (err) console.error("Room subscribe error:", err);
+        droneRoom.on("members", members => {
+          viewerCountDisplay.innerText = `${members.length} ${members.length === 1 ? "Viewer" : "Viewers"}`;
         });
-
-        droneRoom.on('members', members => {
-          viewerCountDisplay.innerText = `${members.length} ${members.length === 1 ? 'Viewer' : 'Viewers'}`;
-        });
-
-        droneRoom.on('member_join', () => {
+        droneRoom.on("member_join", () => {
           const count = droneRoom.members.length;
-          viewerCountDisplay.innerText = `${count} ${count === 1 ? 'Viewer' : 'Viewers'}`;
+          viewerCountDisplay.innerText = `${count} ${count === 1 ? "Viewer" : "Viewers"}`;
         });
-
-        droneRoom.on('member_leave', () => {
+        droneRoom.on("member_leave", () => {
           const count = droneRoom.members.length;
-          viewerCountDisplay.innerText = `${count} ${count === 1 ? 'Viewer' : 'Viewers'}`;
+          viewerCountDisplay.innerText = `${count} ${count === 1 ? "Viewer" : "Viewers"}`;
         });
 
-        droneRoom.on('data', (data) => {
+        droneRoom.on("data", (data) => {
           if (!data) return;
 
           if (data.type === "stream_update") {
@@ -1207,56 +1151,43 @@
             audienceMsgIds.add(data.id);
             renderAudienceMsg(data.id, data.name, data.text, data.badge, data.avatar);
             audienceChatBody.scrollTop = audienceChatBody.scrollHeight;
-
             savedChat.push(data);
             if (savedChat.length > 40) savedChat.shift();
             localStorage.setItem("boba_chat_history", JSON.stringify(savedChat));
           }
         });
       });
-
-      drone.on('error', err => {
-        console.error("Drone error event:", err);
-      });
     }
 
-    if (window.Scaledrone || window.ScaleDrone) {
-      initScaledrone();
-    } else {
-      window.addEventListener("load", initScaledrone);
-    }
+    if (window.Scaledrone || window.ScaleDrone) initScaledrone();
+    else window.addEventListener("load", initScaledrone);
 
     function renderAudienceMsg(id, name, text, badge, avatar) {
       const isHost = (badge === "Host" || badge === "HOST");
-      const icon = avatar || (isHost ? '🧋' : '🍵');
+      const icon = avatar || (isHost ? "🧋" : "🍵");
       const div = document.createElement("div");
-      div.className = `chat-item ${isHost ? 'is-host' : ''}`;
+      div.className = `chat-item ${isHost ? "is-host" : ""}`;
       div.id = `aud-msg-${id}`;
-
       div.innerHTML = `
         <span class="user-avatar">${icon}</span>
         <div style="flex: 1;">
           <div class="user-tag">
             <span>${escapeHtml(name)}</span>
-            <span class="badge-label ${isHost ? 'host' : ''}">${escapeHtml(badge || 'Sipper')}</span>
+            <span class="badge-label ${isHost ? "host" : ""}">${escapeHtml(badge || "Sipper")}</span>
           </div>
           <div class="msg-body">${escapeHtml(text)}</div>
-        </div>
-      `;
+        </div>`;
       audienceChatBody.appendChild(div);
     }
 
     function sendChatMessage() {
       const msg = audienceChatInput.value.trim();
       if (!msg || !droneRoom) return;
-
       audienceChatInput.value = "";
-      const msgId = "msg_" + Math.random().toString(36).substring(2, 9);
-
       drone.publish({
         room: roomName,
         message: {
-          id: msgId,
+          id: "msg_" + Math.random().toString(36).substring(2, 9),
           name: myName,
           text: msg,
           badge: "Sipper",
@@ -1268,13 +1199,9 @@
 
     btnAudienceSend.onclick = sendChatMessage;
     audienceChatInput.onkeydown = (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        sendChatMessage();
-      }
+      if (e.key === "Enter") { e.preventDefault(); sendChatMessage(); }
     };
 
-    // --- Floating Tap Emojis ---
     const tapEmojis = ["🧋", "✨", "💖", "🍡", "🌸", "⭐", "🎉"];
     let localTaps = parseInt(localStorage.getItem("boba_local_taps") || "0", 10);
     tapCountDisplay.innerText = localTaps;
@@ -1283,14 +1210,12 @@
       const span = document.createElement("span");
       span.className = "floating-reaction";
       span.innerText = tapEmojis[Math.floor(Math.random() * tapEmojis.length)];
-      
       const rect = btnTapSip.getBoundingClientRect();
       const parentRect = reactionsContainer.getBoundingClientRect();
       span.style.left = `${(rect.left - parentRect.left) + Math.random() * 60}px`;
-      span.style.top = `0px`;
-
+      span.style.top = "0px";
       reactionsContainer.appendChild(span);
-      setTimeout(() => span.remove(), 1200);
+      setTimeout(() => span.remove(), 1250);
     }
 
     btnTapSip.addEventListener("click", () => {
@@ -1298,18 +1223,14 @@
       localTaps++;
       tapCountDisplay.innerText = localTaps;
       localStorage.setItem("boba_local_taps", localTaps);
-
       if (drone && droneRoom) {
-        drone.publish({
-          room: roomName,
-          message: { type: "tap_reaction" }
-        });
+        drone.publish({ room: roomName, message: { type: "tap_reaction" } });
       }
     });
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[m]);
     }
   </script>
