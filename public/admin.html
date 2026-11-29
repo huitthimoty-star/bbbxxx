@@ -382,6 +382,15 @@
           <button type="button" class="btn-broadcast" id="btnAddReplay">➕ Publish Replay</button>
           <button type="button" class="btn-clear-url" id="btnClearReplays">Clear All Replays</button>
         </div>
+        <div class="form-group">
+          <label for="liveStateOutput">Live State (for new visitors)</label>
+          <textarea id="liveStateOutput" class="form-input" rows="4" readonly placeholder="Push a camera link first, then press Refresh" style="font-family: monospace; font-size: 0.78rem; resize: vertical;"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-broadcast" id="btnCopyLiveState">Copy Live State</button>
+          <button type="button" class="btn-clear-url" id="btnRefreshLiveState">Refresh</button>
+        </div>
+        <div class="status-note" id="liveStateStatus"></div>
         <div id="adminReplayList" style="margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;"></div>
         <div class="status-note" id="replayStatus"></div>
       </div>
@@ -725,6 +734,53 @@
     });
 
     renderAdminReplays();
+
+    // ================= LIVE STATE FOR NEW VISITORS =================
+    const liveStateOutput = document.getElementById("liveStateOutput");
+    const btnCopyLiveState = document.getElementById("btnCopyLiveState");
+    const btnRefreshLiveState = document.getElementById("btnRefreshLiveState");
+    const liveStateStatus = document.getElementById("liveStateStatus");
+
+    const CAM_KEYS = ["cam1", "cam2", "cam3", "cam4", "cam5", "twitch"];
+
+    function buildLiveState() {
+      const state = {};
+      CAM_KEYS.forEach(k => {
+        const url = (localStorage.getItem(`boba_cam_url_${k}`) || "").trim();
+        if (url) state[k] = url;
+      });
+      const t = (localStorage.getItem("boba_room_title") || "").trim();
+      const d = (localStorage.getItem("boba_room_desc") || "").trim();
+      if (t) state.loungeTitle = t;
+      if (d) state.loungeDesc = d;
+      return state;
+    }
+
+    function refreshLiveStateOutput() {
+      const json = JSON.stringify(buildLiveState());
+      liveStateOutput.value = json === "{}" ? "" : json;
+      liveStateStatus.innerText = json === "{}"
+        ? "Nothing published yet. Push a camera link first."
+        : "Copy this whole line into index.html, then redeploy.";
+    }
+
+    btnRefreshLiveState.addEventListener("click", refreshLiveStateOutput);
+
+    btnCopyLiveState.addEventListener("click", async () => {
+      if (!liveStateOutput.value) {
+        liveStateStatus.innerText = "Nothing to copy yet. Push a camera link first.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(liveStateOutput.value);
+        liveStateStatus.innerText = "Copied. Paste it into index.html and redeploy.";
+      } catch (e) {
+        liveStateOutput.select();
+        liveStateStatus.innerText = "Select-all and copy the line above.";
+      }
+    });
+
+    refreshLiveStateOutput();
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, (m) => ({
