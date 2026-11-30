@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boba’s Stream</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,10 +61,15 @@
   .dot{width:10px;height:10px;border-radius:50%;background:var(--live);flex:none}
   .card:disabled .dot{background:var(--off)}
 
+  .card.off .dot{background:var(--off)}
+  .offline{position:absolute;inset:0;display:grid;place-items:center;background:#0B0806;color:var(--muted);text-align:center;padding:16px}
+  .offline img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .offline strong{display:block;font:400 1.6rem "Instrument Serif",Georgia,serif;color:var(--ink);margin-bottom:4px}
   footer{max-width:1480px;margin:0 auto;padding:4px 20px 36px;color:var(--muted);font-size:.8rem}
 
   @media (max-width:980px){
-    .layout{grid-template-columns:1fr}
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .layout>*{min-width:0}
     .list{flex-direction:row;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
     .card{min-width:230px;scroll-snap-align:start}
     .bar .hint{margin-left:0;width:100%}
@@ -79,6 +84,31 @@
     50%{transform:rotate(7deg) translateY(-1.5px)}
   }
   @media (prefers-reduced-motion:reduce){.boba-oscillate-svg{animation:none}}
+  /* ---------- phone-friendly ---------- */
+  @media (max-width:700px){
+    header{flex-wrap:wrap;gap:8px;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+    .brand h1{font-size:1.35rem}
+    .hdr-right{gap:8px}
+    .watching{font-size:.78rem;gap:6px}
+    .pill{min-height:44px;padding:8px 16px}
+    header .pill{min-height:40px;padding:6px 12px;font-size:.78rem}
+    .shell{padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+    .bar{gap:8px;margin-bottom:12px}
+    .bar .hint{font-size:.8rem}
+    .layout{gap:12px}
+    .list{-webkit-overflow-scrolling:touch}
+    .card{min-width:210px}
+    .lounge-foot input{font-size:16px;min-height:44px}
+    .lounge-foot button{min-height:44px}
+    .lounge-tabs button{padding:12px 10px}
+    .lounge-edit{padding:8px 14px}
+    .twitch-links{padding:12px 14px}
+    footer{padding:4px 14px calc(88px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (max-height:500px) and (orientation:landscape){
+    .stage.c1{max-width:calc((100vh - 90px) * 16 / 9);margin-inline:auto}
+    .lounge{height:calc(100vh - 24px);bottom:12px}
+  }
 </style>
 </head>
 <body>
@@ -93,7 +123,10 @@
     </svg>
     <div><h1>Boba’s Stream</h1><div class="tag" id="liveCount"></div></div>
   </div>
-  <button class="pill" id="theme" type="button"></button>
+  <div class="hdr-right">
+    <span class="watching" id="watching" hidden><i aria-hidden="true"></i><b id="watchCount">1</b> watching</span>
+    <button class="pill" id="theme" type="button"></button>
+  </div>
 </header>
 
 <div class="shell">
@@ -112,7 +145,7 @@
     </aside>
   </div>
 </div>
-<footer>Welcome to Boba's Stream. View livestreams by choosing cameras!</footer>
+<footer>Views play only for the cameras you choose, which keeps the page light on your data.</footer>
 
 <script>
   const FEEDS = {
@@ -128,7 +161,9 @@
 
   const KEYS = Object.keys(FEEDS);
   const url = k => (CAM_LINKS[k] || "").trim();
-  const avail = KEYS.filter(k => url(k));
+  let ONLINE = {}, OFFLINE_IMG = "", touched = false;
+  const isOnline = k => !!url(k) && ONLINE[k] !== false;
+  const defaultPicks = () => { const on = KEYS.filter(isOnline); return on.length ? on : KEYS; };
 
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme");
@@ -138,8 +173,8 @@
   themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
   let mode = localStorage.getItem("boba_mode") === "grid" ? "grid" : "spotlight";
-  let spot = avail[0] || null;
-  let picked = new Set(avail.slice(0, 4));
+  let spot = defaultPicks()[0];
+  let picked = new Set(defaultPicks().slice(0, 4));
 
   function media(key, muted){
     const u = url(key); if (!u) return null;
@@ -172,13 +207,13 @@
   function render(){
     document.getElementById("mSpot").setAttribute("aria-pressed", mode === "spotlight");
     document.getElementById("mGrid").setAttribute("aria-pressed", mode === "grid");
-    document.getElementById("liveCount").textContent =
-      avail.length + (avail.length === 1 ? " camera" : " cameras") + " available";
+    const nLive = KEYS.filter(isOnline).length;
+    document.getElementById("liveCount").textContent = nLive + (nLive === 1 ? " camera" : " cameras") + " live";
     hint.textContent = mode === "spotlight"
       ? "Choose a camera to watch. One plays at a time."
       : "Choose up to 6 cameras to watch together.";
 
-    const shown = mode === "spotlight" ? (spot ? [spot] : []) : [...picked].filter(k => url(k));
+    const shown = mode === "spotlight" ? (spot ? [spot] : []) : [...picked];
     stage.className = "stage c" + (shown.length <= 1 ? 1 : shown.length <= 4 ? 2 : 3);
     stage.innerHTML = "";
     if (!shown.length) {
@@ -186,7 +221,7 @@
     }
     shown.forEach(k => {
       const cell = document.createElement("div"); cell.className = "cell";
-      const el = media(k, mode === "grid" && shown.length > 1);
+      const el = isOnline(k) ? media(k, mode === "grid" && shown.length > 1) : offlineEl();
       if (el) cell.appendChild(el);
       const n = document.createElement("span"); n.className = "name"; n.textContent = FEEDS[k];
       cell.appendChild(n); stage.appendChild(cell);
@@ -194,14 +229,15 @@
 
     list.innerHTML = "";
     KEYS.forEach(k => {
-      const on = !!url(k);
+      const on = isOnline(k);
       const b = document.createElement("button");
-      b.type = "button"; b.className = "card"; b.disabled = !on;
+      b.type = "button"; b.className = "card" + (on ? "" : " off");
       b.setAttribute("aria-pressed", String(mode === "spotlight" ? spot === k : picked.has(k)));
       b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="t"><b></b><small></small></span>';
       b.querySelector("b").textContent = FEEDS[k];
-      b.querySelector("small").textContent = on ? "Live now" : "Not available yet";
+      b.querySelector("small").textContent = on ? "Live now" : "Offline";
       b.onclick = () => {
+        touched = true;
         if (mode === "spotlight") spot = k;
         else if (picked.has(k)) picked.delete(k);
         else if (picked.size < 6) picked.add(k);
@@ -213,11 +249,41 @@
 
   document.getElementById("mSpot").onclick = () => { mode = "spotlight"; localStorage.setItem("boba_mode", mode); render(); };
   document.getElementById("mGrid").onclick = () => { mode = "grid"; localStorage.setItem("boba_mode", mode); render(); };
-  document.getElementById("full").onclick = () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (stage.requestFullscreen) stage.requestFullscreen();
+  const fullBtn = document.getElementById("full");
+  if (!stage.requestFullscreen && !stage.webkitRequestFullscreen) fullBtn.hidden = true;   // e.g. iPhone Safari
+  fullBtn.onclick = () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
   };
+  function offlineEl() {
+    const d = document.createElement("div"); d.className = "offline";
+    if (OFFLINE_IMG) { const i = document.createElement("img"); i.src = OFFLINE_IMG; i.alt = "This camera is offline"; d.appendChild(i); }
+    else { const t = document.createElement("span"); t.innerHTML = "<strong>Offline</strong>This camera is not live right now."; d.appendChild(t); }
+    return d;
+  }
+
+  // Shared settings from the server: everyone, including brand-new visitors, loads the same links.
+  let lastCfg = "";
+  async function loadConfig() {
+    try {
+      const r = await fetch("/api/config", { cache: "no-store" });
+      if (!r.ok) return;
+      const txt = await r.text(); if (txt === lastCfg) return; lastCfg = txt;
+      const c = JSON.parse(txt) || {};
+      Object.entries(c.cameras || {}).forEach(([k, v]) => {
+        if (!(k in FEEDS) || !v) return;
+        if (v.name) FEEDS[k] = v.name;
+        CAM_LINKS[k] = v.url || ""; ONLINE[k] = v.online !== false;
+      });
+      OFFLINE_IMG = c.offlineImage ? "/api/offline-image?v=" + (c.updated || 1) : "";
+      if (!touched) { const d = defaultPicks(); spot = d[0]; picked = new Set(d.slice(0, 4)); }
+      render();
+    } catch (e) {}
+  }
+  window.bobaRefreshConfig = loadConfig;
   render();
+  loadConfig();
+  setInterval(loadConfig, 30000);
 </script>
 
 <style>
@@ -248,17 +314,58 @@
   .lounge-foot input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-size:.88rem}
   .lounge-foot input:focus-visible{outline:2px solid var(--caramel)}
   .lounge-foot button{background:var(--caramel);color:var(--caramel-ink);border:0;border-radius:999px;padding:0 18px;font-weight:800}
-  @media (max-width:700px){.lounge{right:14px;bottom:calc(152px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 200px))}}
-  @media (prefers-reduced-motion:reduce){.lounge{transition:none}}
+  @media (max-width:700px){.lounge{left:14px;right:14px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));height:min(560px,calc(100vh - 140px));height:min(560px,calc(100dvh - 140px))}}
+    .hdr-right{display:flex;align-items:center;gap:12px}
+  .watching{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--muted)}
+  .watching[hidden]{display:none}
+  .watching b{color:var(--ink)}
+  .watching i{width:9px;height:9px;border-radius:50%;background:var(--live);animation:watchPulse 2.4s ease-in-out infinite}
+  @keyframes watchPulse{50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.watching i{animation:none}}
+  .conn[hidden]{display:none}
+  .conn.twitch{color:#B794FF;border-color:#9146FF}
+  .lounge-tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .lounge-tabs button{flex:1;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);
+    color:var(--muted);font-size:.82rem;font-weight:800}
+  .lounge-tabs button:hover{border-color:var(--caramel);color:var(--ink)}
+  .lounge-tabs button[aria-selected="true"]{background:var(--caramel);border-color:var(--caramel);color:var(--caramel-ink)}
+  .lounge-tabs .new::after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#C94A3E}
+  .lounge-track{flex:1;min-height:0;overflow:hidden}
+  .lounge-slide{display:flex;width:200%;height:100%;transform:translateX(0);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .lounge-slide.show-twitch{transform:translateX(-50%)}
+  .pane{width:50%;height:100%;display:flex;flex-direction:column;min-height:0}
+  .pane iframe{flex:1;width:100%;border:0;background:#0e0e10}
+  .twitch-links{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--line);font-size:.78rem;font-weight:700}
+  .twitch-links a{color:var(--muted);text-decoration:none}
+  .twitch-links a:hover,.twitch-links a:focus-visible{color:var(--caramel);text-decoration:underline}
+  @media (prefers-reduced-motion:reduce){.lounge-slide{transition:none}}
+@media (prefers-reduced-motion:reduce){.lounge{transition:none}}
 </style>
 
-<aside class="lounge is-hidden" id="loungeChatDrawer" aria-label="Boba lounge chat">
-  <div class="lounge-top"><h3>Boba Lounge Chat</h3><span class="conn" id="chatConnStatus">Connecting…</span></div>
-  <div class="lounge-id"><span>Chatting as <strong id="userBadgePreview"></strong></span><button type="button" class="lounge-edit" id="btnEditUser">Edit</button></div>
-  <div class="lounge-feed" id="chatFeed" aria-live="polite"></div>
-  <div class="lounge-foot">
-    <input type="text" id="chatTextInput" maxlength="180" placeholder="Write a message…" aria-label="Message">
-    <button type="button" id="btnChatSend">Send</button>
+<aside class="lounge is-hidden" id="loungeChatDrawer" aria-label="Chat">
+  <div class="lounge-top"><h3 id="loungeTitle">Boba Lounge Chat</h3><span class="conn" id="chatConnStatus">Connecting…</span><span class="conn twitch" id="twitchPill" hidden>Twitch</span></div>
+  <div class="lounge-tabs" role="tablist" aria-label="Choose a chat">
+    <button type="button" role="tab" id="tabLounge" aria-selected="true" aria-controls="paneLounge">Lounge chat</button>
+    <button type="button" role="tab" id="tabTwitch" aria-selected="false" aria-controls="paneTwitch">Twitch chat</button>
+  </div>
+  <div class="lounge-track">
+    <div class="lounge-slide" id="loungeSlide">
+      <section class="pane" id="paneLounge" aria-label="Lounge chat">
+        <div class="lounge-id"><span>Chatting as <strong id="userBadgePreview"></strong></span><button type="button" class="lounge-edit" id="btnEditUser">Edit</button></div>
+        <div class="lounge-feed" id="chatFeed" aria-live="polite"></div>
+        <div class="lounge-foot">
+          <input type="text" id="chatTextInput" maxlength="180" placeholder="Write a message…" aria-label="Message">
+          <button type="button" id="btnChatSend">Send</button>
+        </div>
+      </section>
+      <section class="pane" id="paneTwitch" aria-label="Twitch chat" inert>
+        <div class="twitch-links">
+          <a id="twitchLogin" target="_blank" rel="noopener noreferrer">Log in to chat ↗</a>
+          <a id="twitchPop" target="_blank" rel="noopener noreferrer">Pop out ↗</a>
+        </div>
+        <iframe id="twitchChat" title="Twitch chat"></iframe>
+      </section>
+    </div>
   </div>
 </aside>
 
@@ -301,8 +408,16 @@
         if (err) { status.textContent = "Offline"; return; }
         status.textContent = "Online"; status.classList.add("on"); ready = true;
         const room = drone.subscribe(ROOM);
+        // live viewer count: everyone with the page open is in this room
+        const wrap = document.getElementById("watching"), num = document.getElementById("watchCount");
+        let count = 1;
+        const showCount = () => { num.textContent = Math.max(1, count); wrap.hidden = false; };
+        room.on("members", m => { count = m.length; showCount(); });
+        room.on("member_join", () => { count++; showCount(); });
+        room.on("member_leave", () => { count = Math.max(1, count - 1); showCount(); });
         room.on("data", d => {
           if (!d) return;
+          if (d.type === "config_updated") { if (window.bobaRefreshConfig) window.bobaRefreshConfig(); return; }
           if (d.type === "clear") { feed.innerHTML = ""; seen.clear(); return; }
           if (d.type === "delete") { seen.delete(d.id); const el = feed.querySelector('[data-id="' + d.id + '"]'); if (el) el.remove(); return; }
           if (d.id && d.text) add(d);
@@ -319,6 +434,52 @@
     }
     document.getElementById("btnChatSend").onclick = send;
     input.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); send(); } };
+  })();
+</script>
+
+<script>
+  (function () {
+    const TWITCH_CHAT_CHANNEL = "b0bbaazz";   // change this to your Twitch channel name
+    const slide = document.getElementById("loungeSlide");
+    const paneT = document.getElementById("paneTwitch"), paneL = document.getElementById("paneLounge");
+    const title = document.getElementById("loungeTitle"), conn = document.getElementById("chatConnStatus");
+    const pill = document.getElementById("twitchPill"), frame = document.getElementById("twitchChat");
+    const tabL = document.getElementById("tabLounge"), tabT = document.getElementById("tabTwitch");
+    const feed = document.getElementById("chatFeed");
+    let view = "lounge";
+
+    const chan = encodeURIComponent(TWITCH_CHAT_CHANNEL);
+    document.getElementById("twitchLogin").href = "https://www.twitch.tv/" + chan;
+    document.getElementById("twitchPop").href = "https://www.twitch.tv/popout/" + chan + "/chat?popout=";
+
+    function twitchSrc() {
+      const host = location.hostname || "localhost";
+      const dark = document.documentElement.dataset.theme !== "light";
+      return "https://www.twitch.tv/embed/" + chan + "/chat?parent=" + encodeURIComponent(host) + (dark ? "&darkpopout" : "");
+    }
+
+    function go(v) {
+      view = v; const t = v === "twitch";
+      slide.classList.toggle("show-twitch", t);
+      paneT.inert = !t; paneL.inert = t;
+      tabL.setAttribute("aria-selected", String(!t)); tabT.setAttribute("aria-selected", String(t));
+      title.textContent = t ? "Twitch Chat" : "Boba Lounge Chat";
+      conn.hidden = t; pill.hidden = !t;
+      if (!t) tabL.classList.remove("new");
+      if (t && !frame.dataset.loaded) { frame.dataset.loaded = "1"; frame.src = twitchSrc(); }
+    }
+
+    tabL.onclick = () => go("lounge");
+    tabT.onclick = () => go("twitch");
+
+    // small red dot on the Lounge tab when someone writes while you're on Twitch chat
+    if (feed) new MutationObserver(() => { if (view === "twitch") tabL.classList.add("new"); }).observe(feed, { childList: true });
+
+    // keep Twitch chat in step with the light / dark toggle
+    new MutationObserver(() => { if (frame.dataset.loaded) frame.src = twitchSrc(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    go("lounge");
   })();
 </script>
 
@@ -369,8 +530,8 @@
   .fab-tip.show{ opacity:1; transform:none; }
 
   @media (max-width:700px){
-    .chat-fab{ right:14px; bottom:calc(84px + env(safe-area-inset-bottom,0px)); width:56px; height:56px; }
-    .fab-tip{ right:80px; bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
+    .chat-fab{ right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); width:56px; height:56px; }
+    .fab-tip{ right:80px; bottom:calc(28px + env(safe-area-inset-bottom,0px)); }
   }
 
   @keyframes fabFloat{ 0%,100%{ transform:translateY(0) rotate(-5deg); } 50%{ transform:translateY(-3px) rotate(5deg); } }

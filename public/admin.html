@@ -1,792 +1,248 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boba's Stream — Admin Studio 🧋</title>
-  
-  
-  <style type="text/css">@font-face {font-family:'Fredoka';font-style:normal;font-weight:500;src:url(/cf-fonts/v/fredoka/5.2.10/hebrew/wght/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:500;src:url(/cf-fonts/v/fredoka/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:500;src:url(/cf-fonts/v/fredoka/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:600;src:url(/cf-fonts/v/fredoka/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:600;src:url(/cf-fonts/v/fredoka/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:600;src:url(/cf-fonts/v/fredoka/5.2.10/hebrew/wght/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:700;src:url(/cf-fonts/v/fredoka/5.2.10/hebrew/wght/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:700;src:url(/cf-fonts/v/fredoka/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Fredoka';font-style:normal;font-weight:700;src:url(/cf-fonts/v/fredoka/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/v/montserrat/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/v/montserrat/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:800;src:url(/cf-fonts/v/montserrat/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:800;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}</style>
-  <script type="text/javascript" src="https://cdn.scaledrone.com/scaledrone.min.js"></script>
-  <style>
-    :root {
-      --bg-deep: #140A0E;
-      --crimson: #DA1622;
-      --crimson-dark: #9B1B2B;
-      --cream-gold: #FDE68A;
-      --milk-tea: #FFF5F7;
-      --text-soft: #E5B8C1;
-      --card-glass: rgba(32, 14, 20, 0.9);
-      --card-border: rgba(255, 255, 255, 0.16);
-      --font-display: 'Montserrat', sans-serif;
-      --font-body: 'Nunito', sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(218, 22, 34, 0.42) 0%, transparent 45%),
-        linear-gradient(145deg, #140A0E 0%, #240F16 55%, #12080B 100%);
-      color: var(--milk-tea);
-      font-family: var(--font-body);
-      padding: 1.35rem;
-    }
-
-    #adminLockScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: linear-gradient(145deg, #140A0E 0%, #260F17 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .lock-card {
-      width: 100%;
-      max-width: 400px;
-      background: linear-gradient(135deg, rgba(168, 36, 52, 0.85) 0%, rgba(40, 16, 24, 0.95) 100%);
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      border-radius: 24px;
-      padding: 2rem 1.75rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .lock-card h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; text-transform: uppercase; }
-    .lock-card p { font-size: 0.88rem; color: var(--text-soft); }
-
-    .lock-input {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      background: rgba(0, 0, 0, 0.42);
-      color: #FFFFFF;
-      font-size: 1rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .lock-btn {
-      width: 100%;
-      padding: 0.9rem;
-      border-radius: 12px;
-      border: 2px solid #FFFFFF;
-      background: linear-gradient(135deg, #DA1622 0%, #9B1B2B 100%);
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .lock-error { color: #FCA5A5; font-size: 0.82rem; font-weight: 800; min-height: 1.1rem; }
-
-    #studioApp { display: none; max-width: 1360px; margin: 0 auto; }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 0.9rem 1.25rem;
-      margin-bottom: 1.5rem;
-      border-radius: 20px;
-      background: linear-gradient(125deg, #8F1D2C 0%, #581520 65%);
-      border: 1.5px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand h1 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; text-transform: uppercase; }
-
-    .badge-studio {
-      background: var(--crimson);
-      border: 1.5px solid #FFFFFF;
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .header-actions { display: flex; align-items: center; gap: 0.65rem; }
-
-    .btn-header {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 0.55rem 0.95rem;
-      border-radius: 12px;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .dashboard-layout {
-      display: grid;
-      grid-template-columns: 2.2fr 1fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 1024px) { .dashboard-layout { grid-template-columns: 1fr; } }
-
-    .monitor-panel { display: flex; flex-direction: column; gap: 1.35rem; }
-
-    .card-box {
-      background: var(--card-glass);
-      border: 1.5px solid var(--card-border);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .card-header {
-      padding: 0.85rem 1.25rem;
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: var(--cream-gold);
-      border-bottom: 1px solid var(--card-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .monitor-viewport {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #080406;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .monitor-viewport iframe { width: 100%; height: 100%; border: none; }
-    .monitor-offline { text-align: center; color: #FCA5A5; font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.06em; padding: 1rem; }
-
-    .controls-card {
-      background: var(--card-glass);
-      border: 1.5px solid var(--card-border);
-      border-radius: 20px;
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-    @media (max-width: 640px) { .form-row-2 { grid-template-columns: 1fr; } }
-
-    .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
-    .form-group label { font-size: 0.82rem; font-weight: 800; color: var(--milk-tea); }
-    .form-input {
-      background: #1B0B12;
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-      padding: 0.75rem 1rem;
-      border-radius: 11px;
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-
-    .btn-broadcast {
-      flex: 1;
-      background: linear-gradient(135deg, #DA1622 0%, #A82434 100%);
-      border: 2px solid #FFFFFF;
-      color: #FFFFFF;
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 0.85rem 1rem;
-      border-radius: 13px;
-      cursor: pointer;
-    }
-
-    .btn-clear-url {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1.5px solid rgba(255, 255, 255, 0.3);
-      color: #FCA5A5;
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 0.85rem 1rem;
-      border-radius: 13px;
-      cursor: pointer;
-    }
-
-    .status-note { font-size: 0.82rem; color: var(--cream-gold); min-height: 1.1rem; font-weight: 700; }
-
-    .chat-panel {
-      background: var(--card-glass);
-      border: 1.5px solid var(--card-border);
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      height: 700px;
-      overflow: hidden;
-    }
-
-    .chat-header {
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid var(--card-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .chat-header h3 { font-family: var(--font-display); font-size: 1rem; text-transform: uppercase; }
-
-    .btn-clear-chat {
-      background: rgba(218, 22, 34, 0.25);
-      color: #FCA5A5;
-      border: 1px solid #FCA5A5;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-
-    .chat-msg {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 0.65rem 0.85rem;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .chat-msg.is-host { background: rgba(218, 22, 34, 0.26); border-color: rgba(253, 230, 138, 0.45); }
-    .msg-user { font-size: 0.8rem; font-weight: 800; color: var(--cream-gold); display: flex; align-items: center; gap: 0.4rem; }
-    .msg-badge { background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 0.64rem; padding: 0.1rem 0.45rem; border-radius: 999px; }
-    .msg-badge.host { background: var(--crimson); }
-    .msg-text { font-size: 0.88rem; color: #FFFFFF; margin-top: 0.2rem; word-break: break-word; }
-
-    .btn-del-msg { background: transparent; border: none; color: var(--text-soft); cursor: pointer; font-size: 0.85rem; }
-
-    .chat-input-area { padding: 0.8rem; border-top: 1px solid var(--card-border); display: flex; gap: 0.5rem; }
-    .chat-input-area input { flex: 1; background: rgba(0, 0, 0, 0.4); border: 1.5px solid rgba(255, 255, 255, 0.2); color: #FFFFFF; padding: 0.65rem 0.85rem; border-radius: 10px; }
-    .chat-input-area button { background: var(--crimson); border: 1.5px solid #FFFFFF; color: #FFFFFF; font-family: var(--font-display); font-size: 0.75rem; font-weight: 900; text-transform: uppercase; padding: 0 1rem; border-radius: 10px; cursor: pointer; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Boba’s Stream — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.scaledrone.com/scaledrone.min.js"></script>
+<style>
+  :root,[data-theme="dark"]{--bg:#130E0B;--bar:#1B1410;--surface:#221914;--surface2:#2C211B;--line:#382B23;--line2:#544135;
+    --ink:#F6EFE6;--muted:#B9A798;--caramel:#D4944B;--caramel-ink:#1C110A;--live:#7FBF73;--bad:#E26D5F}
+  [data-theme="light"]{--bg:#F4ECE1;--bar:#FBF7F1;--surface:#FBF7F1;--surface2:#EFE4D4;--line:#DECDB8;--line2:#C2AD93;
+    --ink:#271911;--muted:#5E4637;--caramel:#9E5E24;--caramel-ink:#FFFDF9;--live:#3D6E37;--bad:#B53328}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);min-height:100vh;font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
+  header{background:var(--bar);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  h1{font:400 1.6rem/1 "Instrument Serif",Georgia,serif}
+  h1 small{font:700 .75rem "Plus Jakarta Sans",sans-serif;color:var(--caramel);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 20px 120px;display:grid;gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font:400 1.35rem "Instrument Serif",Georgia,serif;margin-bottom:4px}
+  .card p.sub{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  label{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=password]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .btn{background:var(--caramel);color:var(--caramel-ink);border:0;border-radius:999px;padding:10px 22px;font-weight:800}
+  .btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .login{max-width:420px;margin:60px auto;display:grid;gap:12px}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}
+  .big{font:400 3rem/1 "Instrument Serif",Georgia,serif}
+  .big small{display:block;font:700 .78rem "Plus Jakarta Sans",sans-serif;color:var(--muted);margin-top:4px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--live);margin-right:6px;animation:p 2.4s ease-in-out infinite}
+  @keyframes p{50%{opacity:.35}}
+  .row{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}
+  .sw{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:800;color:var(--ink);margin:0;padding-bottom:10px}
+  .sw input{width:20px;height:20px;accent-color:var(--caramel)}
+  .pic{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:16px;align-items:start}
+  .pic .box{aspect-ratio:16/9;background:#000;border:1px dashed var(--line2);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center}
+  .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .pic .acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .note{color:var(--muted);font-size:.82rem}
+  .savebar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+  #msg{font-size:.88rem;font-weight:700}
+  #msg.ok{color:var(--live)} #msg.err{color:var(--bad)}
+  [hidden]{display:none!important}
+  @media (max-width:720px){.row{grid-template-columns:1fr}.pic{grid-template-columns:1fr}.sw{padding-bottom:0}}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    header .btn{min-height:40px;padding:8px 16px}
+    h1{font-size:1.35rem}
+    .wrap{padding:14px 14px 150px;gap:12px}
+    .card{padding:14px}
+    .login{margin:24px 14px}
+    input[type=text],input[type=password]{font-size:16px;padding:12px}
+    .btn{min-height:46px}
+    .sw{min-height:46px}
+    .sw input{width:24px;height:24px}
+    .big{font-size:2.4rem}
+    .stats{gap:20px}
+    .savebar{flex-direction:column;gap:8px;align-items:stretch;text-align:center}
+    .savebar .btn{width:100%}
+  }
+  .savebar{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+</style>
 </head>
 <body>
+<header><h1>Boba’s Stream<small>ADMIN</small></h1><a href="/" class="btn ghost" style="text-decoration:none">View site ↗</a></header>
 
-  <div id="adminLockScreen">
-    <form class="lock-card" id="lockForm">
-      <div style="font-size: 2.5rem;">🧋🔐</div>
-      <h2>Admin Studio Access</h2>
-      <p>Enter your BobaStream admin password to configure servers, cameras, and chat.</p>
-      <input type="password" id="adminPassInput" class="lock-input" placeholder="Enter password..." autocomplete="current-password" required />
-      <div class="lock-error" id="lockError"></div>
-      <button type="submit" class="lock-btn">Unlock Admin Studio</button>
-    </form>
-  </div>
+<main class="login card" id="login">
+  <h2>Admin password</h2>
+  <p class="sub">Enter the ADMIN_TOKEN you set in Cloudflare.</p>
+  <div><label for="tok">Password</label><input type="password" id="tok" autocomplete="current-password"></div>
+  <button class="btn" id="unlock" type="button">Unlock</button>
+  <div id="loginMsg" class="note" role="status"></div>
+</main>
 
-  <div id="studioApp">
-    <header>
-      <div class="brand">
-        <span style="font-size: 1.6rem;">🧋</span>
-        <h1>Boba's Stream Admin</h1>
-        <span class="badge-studio">Admin Mode</span>
-      </div>
-      <div class="header-actions">
-        <a href="/" target="_blank" class="btn-header">Open Viewer Home ↗</a>
-        <button id="btnLockStudio" class="btn-header" type="button">Lock 🔒</button>
-      </div>
-    </header>
+<main class="wrap" id="app" hidden>
+  <section class="card">
+    <h2>Live viewers</h2>
+    <p class="sub">Open tabs on your site right now. Counts tabs, not unique people, and doesn’t include your own admin tab.</p>
+    <div class="stats">
+      <div class="big"><span class="dot" aria-hidden="true"></span><span id="now">–</span><small>watching now</small></div>
+      <div class="big"><span id="peak">0</span><small>peak since you opened this page</small></div>
+    </div>
+  </section>
 
-    <div class="dashboard-layout">
-      <div class="monitor-panel">
-        <div class="card-box">
-          <div class="card-header">
-            <span>Selected Source Preview</span>
-            <span style="color: #FCA5A5;" id="monitorBadge">OFFLINE (No URL Set)</span>
-          </div>
-          <div class="monitor-viewport" id="monitorViewport">
-            <div class="monitor-offline" id="monitorOfflineMsg">OFFLINE — Enter a stream URL below to assign a source.</div>
-            <iframe id="studioMonitorIframe" src="" style="display:none;" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
-          </div>
+  <section class="card">
+    <h2>Stream links</h2>
+    <p class="sub">Paste each link, then switch “Live” off to show the offline picture for that camera.</p>
+    <div id="rows"></div>
+  </section>
+
+  <section class="card">
+    <h2>Offline picture</h2>
+    <p class="sub">Shown whenever a camera is switched off or has no link. Best size: 1920 × 1080 (16:9). Other sizes are cropped to fit.</p>
+    <div class="pic">
+      <div class="box" id="picBox">No picture yet</div>
+      <div>
+        <div class="acts">
+          <button class="btn ghost" type="button" id="pick">Choose picture…</button>
+          <button class="btn ghost" type="button" id="clear">Remove picture</button>
         </div>
-
-        <!-- Simple Dropdown Cam + Dropdown Server + URL Fill-Out Form -->
-        <form class="controls-card" id="broadcastForm">
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="camDropdown">Camera (each camera has its own link)</label>
-              <select id="camDropdown" class="form-input">
-                <option value="">-- Select Camera --</option>
-                <option value="cam1">Cam 1: All access livestream</option>
-                <option value="cam2">Cam 2: Dining Area</option>
-                <option value="cam3">Cam 3: External Den</option>
-                <option value="cam4">Cam 4: Livestream</option>
-                <option value="cam5">Cam 5: Pbb extra live</option>
-                <option value="twitch">Twitch Livestream</option>
-              </select>
-            </div>
-
-            <input type="hidden" id="serverDropdown" value="" />
-          </div>
-
-          <div class="form-group">
-            <label for="streamUrlInput">Stream / Embed / .m3u8 URL (Leave blank for OFFLINE)</label>
-            <input type="text" id="streamUrlInput" class="form-input" placeholder="Leave empty for OFFLINE or paste stream URL..." />
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="roomTitleInput">Lounge Title</label>
-              <input type="text" id="roomTitleInput" class="form-input" placeholder="Obobatea Live 🧋" />
-            </div>
-            <div class="form-group">
-              <label for="roomDescInput">Lounge Description</label>
-              <input type="text" id="roomDescInput" class="form-input" placeholder="Welcome to Boba's Stream!" />
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button type="submit" class="btn-broadcast">Save &amp; Push to Live</button>
-            <button type="button" class="btn-clear-url" id="btnClearSlotUrl">Set Offline (Clear URL)</button>
-          </div>
-          <div class="status-note" id="broadcastStatus"></div>
-        </form>
-      </div>
-
-      <div class="controls-card" id="replayControls">
-        <h3 class="chat-header h3" style="font-family: var(--font-display); font-size: 1rem; text-transform: uppercase; margin-bottom: 0.3rem;">🎬 PBB Replays &amp; Live Archive</h3>
-        <div class="form-group">
-          <label for="replayTitleInput">Replay Title</label>
-          <input type="text" id="replayTitleInput" class="form-input" placeholder="e.g. PBB Night 12 Replay" />
-        </div>
-        <div class="form-group">
-          <label for="replayUrlInput">Replay Video / Embed URL</label>
-          <input type="text" id="replayUrlInput" class="form-input" placeholder="https://... YouTube, Twitch VOD or .m3u8" />
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn-broadcast" id="btnAddReplay">➕ Publish Replay</button>
-          <button type="button" class="btn-clear-url" id="btnClearReplays">Clear All Replays</button>
-        </div>
-        <div class="form-group">
-          <label for="liveStateOutput">Live State (for new visitors)</label>
-          <textarea id="liveStateOutput" class="form-input" rows="4" readonly placeholder="Push a camera link first, then press Refresh" style="font-family: monospace; font-size: 0.78rem; resize: vertical;"></textarea>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn-broadcast" id="btnCopyLiveState">Copy Live State</button>
-          <button type="button" class="btn-clear-url" id="btnRefreshLiveState">Refresh</button>
-        </div>
-        <div class="status-note" id="liveStateStatus"></div>
-        <div id="adminReplayList" style="margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;"></div>
-        <div class="status-note" id="replayStatus"></div>
-      </div>
-
-      <div class="chat-panel">
-        <div class="chat-header">
-          <h3>Host Chat &amp; Moderation</h3>
-          <button type="button" class="btn-clear-chat" id="btnClearChat">Clear All</button>
-        </div>
-        <div class="chat-messages" id="adminChatMessages"></div>
-        <div class="chat-input-area">
-          <input type="text" id="adminChatInput" placeholder="Message as Host..." maxlength="180" />
-          <button type="button" id="btnAdminSend">Send</button>
-        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <div class="note" id="picNote">It’s saved when you press “Save changes”.</div>
       </div>
     </div>
-  </div>
+  </section>
+</main>
 
-  <script>
-    const PASS_STORAGE_KEY = "boba_admin_pass";
-    const FALLBACK_PASS = "boba2026";
-    const lockScreen = document.getElementById("adminLockScreen");
-    const studioApp = document.getElementById("studioApp");
-    const lockForm = document.getElementById("lockForm");
-    const adminPassInput = document.getElementById("adminPassInput");
-    const lockError = document.getElementById("lockError");
-    const btnLockStudio = document.getElementById("btnLockStudio");
+<div class="savebar" id="savebar" hidden>
+  <button class="btn" type="button" id="save">Save changes</button>
+  <span id="msg" role="status" aria-live="polite"></span>
+</div>
 
-    const SCALEDRONE_CHANNEL_ID = "YcmXVUcwZvg4FVv1";
-    const roomName = "observable-bobastream_lounge";
-    let adminDrone = null;
-    let adminRoom = null;
+<script>
+  document.documentElement.dataset.theme = localStorage.getItem("boba_ui_theme") || "dark";
+  const CHANNEL_ID = "YcmXVUcwZvg4FVv1", ROOM = "observable-bobastream_lounge";
+  const DEFAULTS = [
+    ["cam1", "All Access Livestream", ""], ["cam2", "Dining Area", ""], ["cam3", "External Den", ""],
+    ["cam4", "PBB Primetime", "https://vdo.ninja/?view=HYXUhTD"], ["cam5", "PBB Extra 3.0", "https://vdo.ninja/?view=CtcXRHm"],
+    ["twitch", "Twitch Livestream", "https://www.twitch.tv/b0bbaazz"]
+  ];
+  const $ = id => document.getElementById(id);
+  let token = sessionStorage.getItem("boba_admin_token") || "";
+  let pendingBlob = null, removeImage = false, hasImage = false, updated = 1;
+  let drone = null, droneReady = false;
 
-    function unlockStudio() {
-      lockScreen.style.display = "none";
-      studioApp.style.display = "block";
-      initAdminScaledrone();
-    }
+  function say(text, kind) { const m = $("msg"); m.textContent = text; m.className = kind || ""; }
+  const api = (path, opts = {}) => fetch(path, { ...opts, headers: { ...(opts.headers || {}), Authorization: "Bearer " + token } });
 
-    if (sessionStorage.getItem("boba_admin_unlocked") === "1") {
-      unlockStudio();
-    }
+  async function unlock(t) {
+    token = t;
+    try {
+      const r = await api("/api/verify");
+      if (!r.ok) { $("loginMsg").textContent = "That password didn’t work."; return; }
+    } catch (e) { $("loginMsg").textContent = "Can’t reach the server (/api is not set up yet?)."; return; }
+    sessionStorage.setItem("boba_admin_token", token);
+    $("login").hidden = true; $("app").hidden = false; $("savebar").hidden = false;
+    await loadConfig(); startDrone();
+  }
+  $("unlock").onclick = () => unlock($("tok").value);
+  $("tok").onkeydown = e => { if (e.key === "Enter") unlock($("tok").value); };
+  if (token) unlock(token);
 
-    lockForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const entered = adminPassInput.value.trim();
-      if (!entered) return;
-
-      try {
-        const res = await fetch("/admin", {
-          headers: { "Authorization": "Basic " + btoa("admin:" + entered) }
-        });
-        if (res.ok) {
-          sessionStorage.setItem("boba_admin_unlocked", "1");
-          localStorage.setItem(PASS_STORAGE_KEY, entered);
-          lockError.innerText = "";
-          unlockStudio();
-          return;
-        }
-      } catch (err) {}
-
-      const expected = localStorage.getItem(PASS_STORAGE_KEY) || FALLBACK_PASS;
-      if (entered === expected || entered === FALLBACK_PASS) {
-        sessionStorage.setItem("boba_admin_unlocked", "1");
-        lockError.innerText = "";
-        unlockStudio();
-      } else {
-        lockError.innerText = "Incorrect admin password.";
-      }
+  async function loadConfig() {
+    let cfg = {};
+    try { cfg = await (await fetch("/api/config", { cache: "no-store" })).json(); } catch (e) {}
+    const cams = cfg.cameras || {};
+    $("rows").innerHTML = "";
+    DEFAULTS.forEach(([k, defName, defUrl]) => {
+      const v = cams[k] || { name: defName, url: defUrl, online: !!defUrl };
+      const row = document.createElement("div"); row.className = "row"; row.dataset.k = k;
+      row.innerHTML = '<div><label>Name</label><input type="text" class="nm" maxlength="60"></div>' +
+        '<div><label>Link</label><input type="text" class="ln" placeholder="https://…" spellcheck="false"></div>' +
+        '<label class="sw"><input type="checkbox" class="on"><span>Live</span></label>';
+      row.querySelector(".nm").value = v.name || defName;
+      row.querySelector(".ln").value = v.url || "";
+      row.querySelector(".on").checked = v.online !== false;
+      $("rows").appendChild(row);
     });
+    hasImage = !!cfg.offlineImage; updated = cfg.updated || 1; pendingBlob = null; removeImage = false;
+    showPic(hasImage ? "/api/offline-image?v=" + updated : "");
+  }
 
-    btnLockStudio.addEventListener("click", () => {
-      sessionStorage.removeItem("boba_admin_unlocked");
-      studioApp.style.display = "none";
-      lockScreen.style.display = "flex";
-      adminPassInput.value = "";
+  function showPic(src) {
+    $("picBox").innerHTML = "";
+    if (src) { const i = document.createElement("img"); i.alt = "Offline picture preview"; i.src = src; $("picBox").appendChild(i); }
+    else $("picBox").textContent = "No picture yet";
+  }
+
+  $("pick").onclick = () => $("file").click();
+  $("file").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      pendingBlob = await toJpeg(f); removeImage = false;
+      showPic(URL.createObjectURL(pendingBlob));
+      $("picNote").textContent = "Resized to 1920 × 1080 (" + Math.round(pendingBlob.size / 1024) + " KB). Press “Save changes” to publish it.";
+    } catch (err) { say("That file couldn’t be read as a picture.", "err"); }
+  };
+  $("clear").onclick = () => { pendingBlob = null; removeImage = true; showPic(""); $("picNote").textContent = "The picture will be removed when you press “Save changes”."; };
+
+  function toJpeg(file) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"); c.width = 1920; c.height = 1080;
+        const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1920, 1080);
+        const r = Math.max(1920 / img.width, 1080 / img.height), w = img.width * r, h = img.height * r;
+        x.drawImage(img, (1920 - w) / 2, (1080 - h) / 2, w, h);
+        URL.revokeObjectURL(img.src);
+        c.toBlob(b => b ? res(b) : rej(), "image/jpeg", 0.85);
+      };
+      img.onerror = rej; img.src = URL.createObjectURL(file);
     });
+  }
 
-    const camDropdown = document.getElementById("camDropdown");
-    const serverDropdown = document.getElementById("serverDropdown");
-    const streamUrlInput = document.getElementById("streamUrlInput");
-    const roomTitleInput = document.getElementById("roomTitleInput");
-    const roomDescInput = document.getElementById("roomDescInput");
-    const broadcastForm = document.getElementById("broadcastForm");
-    const broadcastStatus = document.getElementById("broadcastStatus");
-    const btnClearSlotUrl = document.getElementById("btnClearSlotUrl");
-    const monitorBadge = document.getElementById("monitorBadge");
-    const monitorOfflineMsg = document.getElementById("monitorOfflineMsg");
-    const studioMonitorIframe = document.getElementById("studioMonitorIframe");
-
-    // Default Cam 1 selected so it's ready to fill out right away
-    camDropdown.value = "";
-
-    // Each Server (+ optional Camera) gets its OWN separate link.
-    //  Server only      -> link for that whole server (all cams)
-    //  Server + Camera  -> link only for that cam on that server
-    //  Camera only      -> fallback link for that cam on any server
-    function getActiveTarget() {
-      const cam = camDropdown.value;
-      return cam ? { kind: "cam", slot: cam, label: cam, key: `boba_cam_url_${cam}` } : null;
+  $("save").onclick = async () => {
+    const cameras = {};
+    for (const row of $("rows").children) {
+      const url = row.querySelector(".ln").value.trim();
+      if (url && !/^https:\/\//i.test(url)) { say("Links must start with https://", "err"); row.querySelector(".ln").focus(); return; }
+      cameras[row.dataset.k] = { name: row.querySelector(".nm").value.trim(), url, online: row.querySelector(".on").checked };
     }
-    function getActiveTargets() { const t = getActiveTarget(); return t ? [t] : []; }
+    $("save").disabled = true; say("Saving…");
+    try {
+      let img = hasImage;
+      if (pendingBlob) {
+        const r = await api("/api/offline-image", { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: pendingBlob });
+        if (!r.ok) throw new Error((await r.json()).error || "picture upload failed");
+        img = true;
+      } else if (removeImage) { await api("/api/offline-image", { method: "DELETE" }); img = false; }
+      const r = await api("/api/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cameras, offlineImage: img }) });
+      const out = await r.json();
+      if (!r.ok) throw new Error(out.error || "save failed");
+      hasImage = img; updated = out.updated; pendingBlob = null; removeImage = false;
+      showPic(img ? "/api/offline-image?v=" + updated : "");
+      if (droneReady) drone.publish({ room: ROOM, message: { type: "config_updated" } });   // tells open tabs to refresh now
+      say("Saved. New visitors get it immediately; people already on the site update within seconds.", "ok");
+    } catch (err) { say("Couldn’t save: " + err.message, "err"); }
+    $("save").disabled = false;
+  };
 
-    function updateMonitorPreview(url) {
-      if (!url) {
-        studioMonitorIframe.src = "";
-        studioMonitorIframe.style.display = "none";
-        monitorOfflineMsg.style.display = "block";
-        monitorBadge.innerText = "OFFLINE (No URL Set)";
-        monitorBadge.style.color = "#FCA5A5";
-      } else {
-        monitorOfflineMsg.style.display = "none";
-        studioMonitorIframe.style.display = "block";
-        studioMonitorIframe.src = url;
-        monitorBadge.innerText = "CONFIGURED";
-        monitorBadge.style.color = "#72E28B";
-      }
-    }
-
-    function loadSelectedTargetUrl() {
-      const target = getActiveTarget();
-      if (!target) {
-        streamUrlInput.value = "";
-        updateMonitorPreview("");
-        return;
-      }
-      const saved = (localStorage.getItem(target.key) || "").trim();
-      streamUrlInput.value = saved;
-      updateMonitorPreview(saved);
-    }
-
-    camDropdown.addEventListener("change", () => {
-      loadSelectedTargetUrl();
+  function startDrone() {
+    const D = window.Scaledrone || window.ScaleDrone;
+    if (!D) return;
+    let count = 1, peak = 0;
+    drone = new D(CHANNEL_ID);
+    drone.on("open", err => {
+      if (err) return;
+      const room = drone.subscribe(ROOM);
+      const show = () => { const n = Math.max(0, count - 1); $("now").textContent = n; peak = Math.max(peak, n); $("peak").textContent = peak; };
+      room.on("members", m => { count = m.length; show(); });
+      room.on("member_join", () => { count++; show(); });
+      room.on("member_leave", () => { count = Math.max(1, count - 1); show(); });
+      droneReady = true;
     });
-
-    if (false) serverDropdown.addEventListener("change", () => {
-      loadSelectedTargetUrl();
-    });
-
-    loadSelectedTargetUrl();
-
-    function publishSyncPayload(payload) {
-      if (adminDrone && adminRoom) {
-        adminDrone.publish({ room: roomName, message: payload });
-      }
-    }
-
-    function applyAndSync(url) {
-      const targets = getActiveTargets();
-      if (!targets.length) {
-        broadcastStatus.innerText = "Pick a Camera first.";
-        return;
-      }
-
-      const title = roomTitleInput.value.trim();
-      const desc = roomDescInput.value.trim();
-      if (title) localStorage.setItem("boba_room_title", title);
-      if (desc) localStorage.setItem("boba_room_desc", desc);
-
-      targets.forEach(target => {
-        if (url) localStorage.setItem(target.key, url);
-        else localStorage.removeItem(target.key);
-        publishSyncPayload({
-          type: "stream_update",
-          targetType: target.kind,
-          targetKey: target.slot,
-          url,
-          title,
-          desc
-        });
-      });
-
-      updateMonitorPreview(url);
-
-      const names = targets.map(t => t.label).join(" + ");
-      broadcastStatus.innerText = url
-        ? `Pushed URL for ${names} to Live.`
-        : `Cleared URL for ${names} — set to OFFLINE.`;
-    }
-
-    broadcastForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      applyAndSync(streamUrlInput.value.trim());
-    });
-
-    btnClearSlotUrl.addEventListener("click", () => {
-      streamUrlInput.value = "";
-      applyAndSync("");
-    });
-
-    const adminChatMessages = document.getElementById("adminChatMessages");
-    const adminChatInput = document.getElementById("adminChatInput");
-    const btnAdminSend = document.getElementById("btnAdminSend");
-    const btnClearChat = document.getElementById("btnClearChat");
-
-    function initAdminScaledrone() {
-      if (adminDrone) return;
-      const DroneConstructor = window.Scaledrone || window.ScaleDrone;
-      if (!DroneConstructor) return;
-
-      adminDrone = new DroneConstructor(SCALEDRONE_CHANNEL_ID, {
-        data: { name: "Host", avatar: "🧋" }
-      });
-
-      adminDrone.on("open", (err) => {
-        if (err) return;
-        adminRoom = adminDrone.subscribe(roomName);
-        adminRoom.on("data", (data) => {
-          if (!data) return;
-          if (data.type === "clear") {
-            adminChatMessages.innerHTML = "";
-          } else if (data.type === "delete") {
-            const el = document.getElementById(`adm-msg-${data.id}`);
-            if (el) el.remove();
-          } else if (data.text) {
-            renderAdminMsg(data.id, data.name, data.text, data.badge, data.avatar);
-          }
-        });
-      });
-    }
-
-    function renderAdminMsg(id, name, text, badge, avatar) {
-      if (document.getElementById(`adm-msg-${id}`)) return;
-      const isHost = badge === "Host" || badge === "HOST";
-      const row = document.createElement("div");
-      row.className = `chat-msg ${isHost ? "is-host" : ""}`;
-      row.id = `adm-msg-${id}`;
-      row.innerHTML = `
-        <div style="font-size:1.25rem;">${avatar || "🍵"}</div>
-        <div style="flex:1;">
-          <div class="msg-user">
-            <span>${escapeHtml(name)}</span>
-            <span class="msg-badge ${isHost ? "host" : ""}">${escapeHtml(badge || "Sipper")}</span>
-          </div>
-          <div class="msg-text">${escapeHtml(text)}</div>
-        </div>
-        <button type="button" class="btn-del-msg" title="Delete message">🗑</button>
-      `;
-      row.querySelector(".btn-del-msg").addEventListener("click", () => {
-        row.remove();
-        publishSyncPayload({ type: "delete", id });
-      });
-      adminChatMessages.appendChild(row);
-      adminChatMessages.scrollTop = adminChatMessages.scrollHeight;
-    }
-
-    function sendHostMessage() {
-      const text = adminChatInput.value.trim();
-      if (!text) return;
-      adminChatInput.value = "";
-      const id = "host_" + Math.random().toString(36).substring(2, 9);
-      publishSyncPayload({
-        id,
-        name: "Obobatea",
-        text,
-        badge: "Host",
-        avatar: "🧋",
-        timestamp: Date.now()
-      });
-    }
-
-    btnAdminSend.addEventListener("click", sendHostMessage);
-    adminChatInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); sendHostMessage(); }
-    });
-
-    btnClearChat.addEventListener("click", () => {
-      adminChatMessages.innerHTML = "";
-      publishSyncPayload({ type: "clear" });
-    });
-
-    // ================= PBB REPLAY PUBLISHING =================
-    const replayTitleInput = document.getElementById("replayTitleInput");
-    const replayUrlInput = document.getElementById("replayUrlInput");
-    const btnAddReplay = document.getElementById("btnAddReplay");
-    const btnClearReplays = document.getElementById("btnClearReplays");
-    const adminReplayList = document.getElementById("adminReplayList");
-    const replayStatus = document.getElementById("replayStatus");
-    const REPLAY_KEY = "boba_pbb_replays";
-
-    function readReplays() {
-      try {
-        const stored = JSON.parse(localStorage.getItem(REPLAY_KEY) || "null");
-        return Array.isArray(stored) ? stored : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function writeReplays(list) {
-      localStorage.setItem(REPLAY_KEY, JSON.stringify(list));
-      publishSyncPayload({ type: "replay_update", replays: list });
-      renderAdminReplays();
-    }
-
-    function renderAdminReplays() {
-      const list = readReplays();
-      adminReplayList.innerHTML = "";
-      if (!list.length) {
-        adminReplayList.innerHTML = '<div class="status-note">No replays published yet.</div>';
-        return;
-      }
-      list.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.style.cssText = "display:flex; align-items:center; gap:0.6rem; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.18); border-radius:11px; padding:0.6rem 0.75rem;";
-        const label = document.createElement("div");
-        label.style.cssText = "flex:1; min-width:0;";
-        label.innerHTML = `<strong style="display:block; font-size:0.85rem;">${escapeHtml(item.title || "Untitled replay")}</strong><span style="font-size:0.75rem; opacity:0.8; word-break:break-all;">${escapeHtml(item.url || "No URL")}</span>`;
-        const del = document.createElement("button");
-        del.type = "button";
-        del.innerText = "Remove";
-        del.style.cssText = "background:rgba(218,22,34,0.35); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:9px; padding:0.4rem 0.7rem; font-weight:800; cursor:pointer;";
-        del.addEventListener("click", () => {
-          const next = readReplays().filter((_, i) => i !== idx);
-          writeReplays(next);
-        });
-        row.appendChild(label);
-        row.appendChild(del);
-        adminReplayList.appendChild(row);
-      });
-    }
-
-    btnAddReplay.addEventListener("click", () => {
-      const title = replayTitleInput.value.trim();
-      const url = replayUrlInput.value.trim();
-      if (!title || !url) {
-        replayStatus.innerText = "Add both a title and a video URL.";
-        return;
-      }
-      const list = readReplays();
-      list.unshift({ id: "rep_" + Math.random().toString(36).substring(2, 9), tag: "PBB Replay", title, desc: "", url });
-      writeReplays(list);
-      replayTitleInput.value = "";
-      replayUrlInput.value = "";
-      replayStatus.innerText = `Published "${title}" to the audience page.`;
-    });
-
-    btnClearReplays.addEventListener("click", () => {
-      writeReplays([]);
-      replayStatus.innerText = "Cleared all replays.";
-    });
-
-    renderAdminReplays();
-
-    // ================= LIVE STATE FOR NEW VISITORS =================
-    const liveStateOutput = document.getElementById("liveStateOutput");
-    const btnCopyLiveState = document.getElementById("btnCopyLiveState");
-    const btnRefreshLiveState = document.getElementById("btnRefreshLiveState");
-    const liveStateStatus = document.getElementById("liveStateStatus");
-
-    const CAM_KEYS = ["cam1", "cam2", "cam3", "cam4", "cam5", "twitch"];
-
-    function buildLiveState() {
-      const state = {};
-      CAM_KEYS.forEach(k => {
-        const url = (localStorage.getItem(`boba_cam_url_${k}`) || "").trim();
-        if (url) state[k] = url;
-      });
-      const t = (localStorage.getItem("boba_room_title") || "").trim();
-      const d = (localStorage.getItem("boba_room_desc") || "").trim();
-      if (t) state.loungeTitle = t;
-      if (d) state.loungeDesc = d;
-      return state;
-    }
-
-    function refreshLiveStateOutput() {
-      const json = JSON.stringify(buildLiveState());
-      liveStateOutput.value = json === "{}" ? "" : json;
-      liveStateStatus.innerText = json === "{}"
-        ? "Nothing published yet. Push a camera link first."
-        : "Copy this whole line into index.html, then redeploy.";
-    }
-
-    btnRefreshLiveState.addEventListener("click", refreshLiveStateOutput);
-
-    btnCopyLiveState.addEventListener("click", async () => {
-      if (!liveStateOutput.value) {
-        liveStateStatus.innerText = "Nothing to copy yet. Push a camera link first.";
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(liveStateOutput.value);
-        liveStateStatus.innerText = "Copied. Paste it into index.html and redeploy.";
-      } catch (e) {
-        liveStateOutput.select();
-        liveStateStatus.innerText = "Select-all and copy the line above.";
-      }
-    });
-
-    refreshLiveStateOutput();
-
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[m]);
-    }
-  </script>
+  }
+</script>
 </body>
 </html>
