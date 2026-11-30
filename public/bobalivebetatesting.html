@@ -1,1162 +1,468 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boba’s Stream — Multi Window Stage</title>
-  
-  
-  <style type="text/css">@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(/cf-fonts/s/instrument-serif/5.2.8/latin/400/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}</style>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-  <style>
-
-    :root,
-    [data-theme="dark"] {
-      --bg-page: #130E0B;
-      --bg-header: #1B1410;
-      --bg-surface: #221914;
-      --bg-surface-alt: #2C211B;
-      --bg-input: #17110D;
-      --border-subtle: #382B23;
-      --border-strong: #544135;
-      --text-main: #F6EFE6;
-      --text-secondary: #B9A798;
-      --accent-caramel: #D4944B;
-      --accent-caramel-ink: #1C110A;
-      --accent-tea: #E8D7C3;
-      --accent-tea-ink: #23160E;
-      --accent-matcha: #689660;
-      --accent-crimson: #C94A3E;
-    }
-
-    [data-theme="light"] {
-      --bg-page: #F4ECE1;
-      --bg-header: #FBF7F1;
-      --bg-surface: #FBF7F1;
-      --bg-surface-alt: #EFE4D4;
-      --bg-input: #FFFFFF;
-      --border-subtle: #DECDB8;
-      --border-strong: #C2AD93;
-      --text-main: #271911;
-      --text-secondary: #5E4637;
-      --accent-caramel: #9E5E24;
-      --accent-caramel-ink: #FFFDF9;
-      --accent-tea: #3B2316;
-      --accent-tea-ink: #FBF7F1;
-      --accent-matcha: #3D6E37;
-      --accent-crimson: #B53328;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
-    }
-
-    @keyframes bobaOscillate {
-      0%, 100% { transform: rotate(-7deg) translateY(0); }
-      50% { transform: rotate(7deg) translateY(-1.5px); }
-    }
-
-    .boba-oscillate-svg {
-      transform-origin: 50% 82%;
-      animation: bobaOscillate 3.2s ease-in-out infinite;
-    }
-
-    /* LOCK SCREEN */
-    #adminLockScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .lock-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 2rem;
-      max-width: 400px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      text-align: center;
-    }
-
-    .lock-card h2 {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.6rem;
-      font-weight: 400;
-    }
-
-    .lock-card p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .lock-input {
-      padding: 0.65rem 0.8rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .lock-btn {
-      background: var(--accent-caramel);
-      color: var(--accent-caramel-ink);
-      border: none;
-      border-radius: 8px;
-      padding: 0.68rem;
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .lock-error {
-      color: var(--accent-crimson);
-      font-size: 0.8rem;
-      font-weight: 700;
-      min-height: 1rem;
-    }
-
-    /* STUDIO LAYOUT */
-    #studioApp { display: none; }
-
-    header {
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.75rem 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .brand h1 {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 400;
-    }
-
-    .badge-studio {
-      background: var(--bg-surface-alt);
-      color: var(--accent-caramel);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 0.18rem 0.55rem;
-      border-radius: 5px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .btn-header {
-      background: var(--bg-surface-alt);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 7px;
-      padding: 0.42rem 0.8rem;
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .btn-header:hover { border-color: var(--accent-caramel); }
-
-    .dashboard-layout {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 1.25rem;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 0.95fr;
-      gap: 1.1rem;
-      align-items: start;
-    }
-
-    .card-box, .controls-card, .chat-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .monitor-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .card-header, .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .card-header h3, .chat-header h3 {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 400;
-    }
-
-    .monitor-viewport {
-      background: #0B0806;
-      border-radius: 9px;
-      aspect-ratio: 16 / 9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .monitor-viewport iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .monitor-offline {
-      color: var(--text-secondary);
-      font-size: 0.84rem;
-      padding: 1rem;
-      text-align: center;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.7rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .form-group label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 0.55rem 0.7rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.84rem;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-broadcast {
-      flex: 1;
-      background: var(--accent-caramel);
-      color: var(--accent-caramel-ink);
-      border: none;
-      border-radius: 8px;
-      padding: 0.58rem 0.9rem;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-clear-url, .btn-clear-chat {
-      background: var(--bg-surface-alt);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.52rem 0.8rem;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .status-note {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .chat-panel { height: 680px; }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .chat-msg {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.5rem 0.65rem;
-    }
-
-    .msg-user {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .msg-badge {
-      font-size: 0.65rem;
-      padding: 0.08rem 0.38rem;
-      border-radius: 4px;
-      background: var(--bg-surface);
-    }
-
-    .msg-badge.host {
-      background: var(--accent-caramel);
-      color: var(--accent-caramel-ink);
-    }
-
-    .msg-text {
-      font-size: 0.82rem;
-      margin-top: 0.15rem;
-      word-break: break-word;
-    }
-
-    .btn-del-msg {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .chat-input-area {
-      display: flex;
-      gap: 0.45rem;
-    }
-
-    .chat-input-area input {
-      flex: 1;
-      padding: 0.52rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-main);
-    }
-
-    .chat-input-area button {
-      background: var(--accent-caramel);
-      color: var(--accent-caramel-ink);
-      border: none;
-      border-radius: 8px;
-      padding: 0 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    @media (max-width: 1120px) {
-      .dashboard-layout { grid-template-columns: 1fr; }
-      .form-row-2 { grid-template-columns: 1fr; }
-    }
-
-    /* ================= MAINTENANCE PAGE ================= */
-    #maintenanceApp { display: none; min-height: 100vh; flex-direction: column; }
-
-    .maint-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.25rem;
-    }
-
-    .maint-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 2.4rem 2rem;
-      max-width: 560px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      text-align: center;
-    }
-
-    .maint-badge {
-      background: var(--bg-surface-alt);
-      color: var(--accent-caramel);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-    }
-
-    .maint-card h2 {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 400;
-      line-height: 1.2;
-    }
-
-    .maint-card p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      max-width: 440px;
-      line-height: 1.6;
-    }
-
-    .maint-bar {
-      width: 100%;
-      max-width: 320px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-subtle);
-      overflow: hidden;
-      margin-top: 0.3rem;
-    }
-
-    .maint-bar span {
-      display: block;
-      height: 100%;
-      width: 38%;
-      border-radius: 999px;
-      background: var(--accent-caramel);
-      animation: maintSweep 2.6s ease-in-out infinite;
-    }
-
-    @keyframes maintSweep {
-      0% { transform: translateX(-105%); }
-      100% { transform: translateX(265%); }
-    }
-
-    .maint-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .maint-actions {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 0.4rem;
-    }
-
-    .maint-actions .lock-btn { padding: 0.6rem 1.1rem; }
-
-    .maint-actions .btn-header { padding: 0.6rem 1.1rem; }
-
-    /* ================= STANDALONE LIVE STAGE ================= */
-    #liveStageApp { display: flex; flex-direction: column; min-height: 100vh; }
-
-    .stage-shell {
-      max-width: 1520px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.15rem 1.25rem 3rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    /* --- control rail --- */
-    .stage-controls {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .control-line {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .control-kicker {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      min-width: 108px;
-    }
-
-    .option-pill {
-      background: var(--bg-surface-alt);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 0.42rem 0.85rem;
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    .option-pill:hover { border-color: var(--accent-caramel); }
-
-    .option-pill.is-picked {
-      background: var(--accent-caramel);
-      color: var(--accent-caramel-ink);
-      border-color: var(--accent-caramel);
-    }
-
-    .option-pill.is-on {
-      background: var(--accent-matcha);
-      color: #10240F;
-      border-color: var(--accent-matcha);
-    }
-
-    /* --- the grid --- */
-    .stage-grid {
-      display: grid;
-      gap: 6px;
-      background: #0B0806;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 6px;
-    }
-
-    .stage-grid.cols-1 { grid-template-columns: 1fr; }
-    .stage-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .stage-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-
-    .stage-cell {
-      position: relative;
-      background: #0B0806;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .stage-cell iframe, .stage-cell video {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .stage-cell.gray-slot {
-      background: repeating-linear-gradient(45deg, #1A1512, #1A1512 12px, #201A16 12px, #201A16 24px);
-      border-style: dashed;
-      border-color: var(--border-strong);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .cell-hud {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      padding: 0.35rem 0.45rem;
-      background: linear-gradient(180deg, rgba(0,0,0,0.72), rgba(0,0,0,0));
-      opacity: 0;
-      transition: opacity 0.15s;
-    }
-
-    .stage-cell:hover .cell-hud { opacity: 1; }
-
-    .cell-name {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #FBF7F1;
-      background: rgba(0,0,0,0.5);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 999px;
-      padding: 0.16rem 0.55rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 60%;
-    }
-
-    .cell-buttons { display: flex; gap: 0.25rem; flex-shrink: 0; }
-
-    .cell-btn {
-      background: rgba(0,0,0,0.55);
-      color: #FBF7F1;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 6px;
-      padding: 0.2rem 0.45rem;
-      font-family: inherit;
-      font-size: 0.7rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .cell-btn:hover { border-color: var(--accent-caramel); }
-    .cell-btn.is-muted { background: var(--accent-crimson); color: #FFF; border-color: var(--accent-crimson); }
-    .cell-btn.is-rec { background: var(--accent-crimson); color: #FFF; border-color: var(--accent-crimson); }
-
-    .rec-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #FFF;
-      margin-right: 3px;
-      animation: recBlink 1.1s steps(2, start) infinite;
-    }
-
-    @keyframes recBlink { 50% { opacity: 0.25; } }
-
-    .cell-offline {
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      text-align: center;
-      padding: 0.8rem;
-    }
-
-    /* --- library --- */
-    .recordings-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .rec-row {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      padding: 0.6rem 0.75rem;
-    }
-
-    .rec-row .rec-meta { flex: 1; min-width: 0; }
-    .rec-row strong { display: block; font-size: 0.84rem; }
-    .rec-row span { font-size: 0.74rem; color: var(--text-muted); }
-
-    .rec-link, .rec-del {
-      border-radius: 7px;
-      padding: 0.34rem 0.7rem;
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-input);
-      color: var(--text-main);
-    }
-
-    .rec-link:hover { border-color: var(--accent-caramel); }
-    .rec-del:hover { border-color: var(--accent-crimson); color: var(--accent-crimson); }
-
-    .stage-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    @media (max-width: 900px) {
-      .stage-grid.cols-2, .stage-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 620px) {
-      .stage-grid.cols-2, .stage-grid.cols-3 { grid-template-columns: 1fr; }
-      .control-kicker { min-width: 100%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boba’s Stream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="https://cdn.scaledrone.com/scaledrone.min.js"></script>
+<style>
+  :root,[data-theme="dark"]{
+    --bg:#130E0B; --bar:#1B1410; --surface:#221914; --surface2:#2C211B; --line:#382B23; --line2:#544135;
+    --ink:#F6EFE6; --muted:#B9A798; --caramel:#D4944B; --caramel-ink:#1C110A; --live:#7FBF73; --off:#6f6157;
+  }
+  [data-theme="light"]{
+    --bg:#F4ECE1; --bar:#FBF7F1; --surface:#FBF7F1; --surface2:#EFE4D4; --line:#DECDB8; --line2:#C2AD93;
+    --ink:#271911; --muted:#5E4637; --caramel:#9E5E24; --caramel-ink:#FFFDF9; --live:#3D6E37; --off:#8d7b6c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);min-height:100vh;
+    font:500 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
+
+  header{background:var(--bar);border-bottom:1px solid var(--line);padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand h1{font:400 1.6rem/1 "Instrument Serif",Georgia,serif}
+  .tag{font-size:.8rem;color:var(--muted)}
+  .pill{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:700}
+  .pill:hover{border-color:var(--caramel)}
+  .pill[aria-pressed="true"]{background:var(--caramel);color:var(--caramel-ink);border-color:var(--caramel)}
+
+  .shell{max-width:1480px;margin:0 auto;padding:20px}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+  .bar .hint{color:var(--muted);font-size:.85rem;margin-left:auto}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+  .stage{background:#0B0806;border:1px solid var(--line);border-radius:14px;padding:6px;
+    display:grid;gap:6px}
+  .stage.c1{grid-template-columns:1fr} .stage.c2{grid-template-columns:repeat(2,1fr)} .stage.c3{grid-template-columns:repeat(3,1fr)}
+  .cell{position:relative;aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden}
+  .cell iframe,.cell video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cell .name{position:absolute;left:10px;bottom:10px;z-index:2;font-size:.75rem;font-weight:800;color:#FBF7F1;
+    background:rgba(0,0,0,.6);border-radius:999px;padding:3px 11px;pointer-events:none}
+  .empty{grid-column:1/-1;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px}
+  .empty strong{display:block;font:400 1.6rem "Instrument Serif",Georgia,serif;color:var(--ink);margin-bottom:6px}
+
+  aside h2{font:400 1.3rem "Instrument Serif",Georgia,serif;margin-bottom:10px}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .card{display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .card:hover:not(:disabled){border-color:var(--caramel)}
+  .card[aria-pressed="true"]{border-color:var(--caramel);background:var(--surface2);box-shadow:inset 3px 0 0 var(--caramel)}
+  .card:disabled{opacity:.6;cursor:not-allowed}
+  .card .t{flex:1;min-width:0}
+  .card b{display:block;font-size:.92rem}
+  .card small{color:var(--muted);font-size:.78rem}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--live);flex:none}
+  .card:disabled .dot{background:var(--off)}
+
+  footer{max-width:1480px;margin:0 auto;padding:4px 20px 36px;color:var(--muted);font-size:.8rem}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr}
+    .list{flex-direction:row;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+    .card{min-width:230px;scroll-snap-align:start}
+    .bar .hint{margin-left:0;width:100%}
+    .stage.c2,.stage.c3{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){.stage.c2,.stage.c3{grid-template-columns:1fr}}
+
+  /* Moving logo, same sway as the maintenance page */
+  .boba-oscillate-svg{transform-origin:50% 82%;animation:bobaOscillate 3.2s ease-in-out infinite}
+  @keyframes bobaOscillate{
+    0%,100%{transform:rotate(-7deg) translateY(0)}
+    50%{transform:rotate(7deg) translateY(-1.5px)}
+  }
+  @media (prefers-reduced-motion:reduce){.boba-oscillate-svg{animation:none}}
+</style>
 </head>
 <body>
+<header>
+  <div class="brand">
+    <svg class="boba-oscillate-svg" width="24" height="28" viewBox="0 0 80 104" fill="none" aria-hidden="true">
+      <path d="M46 31 L56 6 L64 9 L54 32 Z" fill="#9E5E24" stroke="#271911" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M18 33 L62 33 L55 92 C54.5 96,51 98,47 98 L33 98 C29 98,25.5 96,25 92 Z" fill="#E8D2B5" stroke="#271911" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M21 54 C31 58,49 49,59 54 L55 92 C54.5 96,51 98,47 98 L33 98 C29 98,25.5 96,25 92 Z" fill="#C68642"/>
+      <rect x="14" y="27" width="52" height="8" rx="4" fill="#FBF7F1" stroke="#271911" stroke-width="4"/>
+      <circle cx="32" cy="88" r="5" fill="#271911"/><circle cx="42" cy="90" r="5.2" fill="#271911"/><circle cx="50" cy="87" r="4.6" fill="#271911"/>
+    </svg>
+    <div><h1>Boba’s Stream</h1><div class="tag" id="liveCount"></div></div>
+  </div>
+  <button class="pill" id="theme" type="button"></button>
+</header>
 
-  <div id="liveStageApp">
-    <header>
-      <div class="brand">
-        <svg class="boba-oscillate-svg" width="24" height="28" viewBox="0 0 80 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M46 31 L56 6 L64 9 L54 32 Z" fill="#9E5E24" stroke="#271911" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M18 33 L62 33 L55 92 C54.5 96, 51 98, 47 98 L33 98 C29 98, 25.5 96, 25 92 Z" fill="#E8D2B5" stroke="#271911" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M21 54 C31 58, 49 49, 59 54 L55 92 C54.5 96, 51 98, 47 98 L33 98 C29 98, 25.5 96, 25 92 Z" fill="#C68642"/>
-          <rect x="14" y="27" width="52" height="8" rx="4" fill="#FBF7F1" stroke="#271911" stroke-width="4"/>
-          <circle cx="32" cy="88" r="5" fill="#271911"/>
-          <circle cx="42" cy="90" r="5.2" fill="#271911"/>
-          <circle cx="50" cy="87" r="4.6" fill="#271911"/>
-        </svg>
-        <h1>Boba’s Stream</h1>
-        <span class="badge-studio">MULTI WINDOW STAGE</span>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn-header" id="btnStageTheme">☀️ Light</button>
-      </div>
-    </header>
-
-    <div class="stage-shell">
-
-      <div class="stage-controls">
-        <div class="control-line">
-          <span class="control-kicker">Windows</span>
-          <div class="pill-wrap" id="sizePills"></div>
-        </div>
-        <div class="control-line">
-          <span class="control-kicker">Cameras</span>
-          <div class="pill-wrap" id="camPills"></div>
-        </div>
-        <div class="control-line">
-          <span class="control-kicker">Audio</span>
-          <button type="button" class="option-pill" id="btnMuteAll">🔇 Mute All</button>
-          <button type="button" class="option-pill" id="btnUnmuteAll">🔊 Unmute All</button>
-          <span class="stage-note" id="audioNote">Tap a window's speaker button to mute just that one.</span>
-        </div>
-        <div class="control-line">
-          <span class="control-kicker">Recording</span>
-          <button type="button" class="option-pill" id="btnRecordAll">⏺ Record All</button>
-          <button type="button" class="option-pill" id="btnStopAll">⏹ Stop All</button>
-          <span class="stage-note" id="recNote">Press ● on a window to record only that one.</span>
-        </div>
-      </div>
-
-      <div class="stage-grid cols-2" id="stageGrid"></div>
-      <div class="stage-note" id="gridNote"></div>
-
-      <div class="recordings-card">
-        <div class="card-header">
-          <span>My Recordings</span>
-          <span id="recCount" style="color: var(--text-muted);">0 saved</span>
-        </div>
-        <div class="stage-note" style="text-align:left;">Recordings stay in this browser only. Download the ones you want to keep — clearing your browser data removes them.</div>
-        <div id="recList" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
-      </div>
-    </div>
+<div class="shell">
+  <div class="bar">
+    <button class="pill" id="mSpot" type="button" aria-pressed="true">Spotlight</button>
+    <button class="pill" id="mGrid" type="button" aria-pressed="false">Grid</button>
+    <button class="pill" id="full" type="button">Full screen</button>
+    <span class="hint" id="hint"></span>
   </div>
 
-  <script>
-    const FEEDS = {
-      "cam1": "All Access Livestream",
-      "cam2": "Dining Area",
-      "cam3": "External Den",
-      "cam4": "PBB Primetime",
-      "cam5": "PBB Extra 3.0",
-      "twitch": "Twitch Livestream"
-};
-    const CAM_KEYS = Object.keys(FEEDS);
-    const SIZES = [1, 2, 3, 4, 5, 6];
+  <div class="layout">
+    <section class="stage c1" id="stage" aria-label="Live video"></section>
+    <aside>
+      <h2>Cameras</h2>
+      <div class="list" id="list"></div>
+    </aside>
+  </div>
+</div>
+<footer>Welcome to Boba's Stream. View livestreams by choosing cameras!</footer>
 
-    const htmlEl = document.documentElement;
-    const btnStageTheme = document.getElementById("btnStageTheme");
-    function setStageTheme(t) {
-      htmlEl.setAttribute("data-theme", t);
-      localStorage.setItem("boba_ui_theme", t);
-      btnStageTheme.innerHTML = t === "light" ? "🌙 Dark" : "☀️ Light";
-    }
-    setStageTheme(localStorage.getItem("boba_ui_theme") || "dark");
-    btnStageTheme.onclick = () => setStageTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+<script>
+  const FEEDS = {
+    cam1:"All Access Livestream", cam2:"Dining Area", cam3:"External Den",
+    cam4:"PBB Primetime", cam5:"PBB Extra 3.0", twitch:"Twitch Livestream"
+  };
+  const CAM_LINKS = {
+    cam1:"", cam2:"", cam3:"",
+    cam4:"https://vdo.ninja/?view=HYXUhTD",
+    cam5:"https://vdo.ninja/?view=CtcXRHm",
+    twitch:"https://www.twitch.tv/b0bbaazz"
+  };
 
-    const gridEl = document.getElementById("stageGrid");
-    const sizePills = document.getElementById("sizePills");
-    const camPills = document.getElementById("camPills");
-    const gridNote = document.getElementById("gridNote");
-    const recList = document.getElementById("recList");
-    const recCount = document.getElementById("recCount");
+  const KEYS = Object.keys(FEEDS);
+  const url = k => (CAM_LINKS[k] || "").trim();
+  const avail = KEYS.filter(k => url(k));
 
-    let windowCount = parseInt(localStorage.getItem("boba_stage_count") || "2", 10);
-    if (!SIZES.includes(windowCount)) windowCount = 2;
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme");
+  function setTheme(t){ root.dataset.theme = t; localStorage.setItem("boba_ui_theme", t);
+    themeBtn.textContent = t === "light" ? "Dark mode" : "Light mode"; }
+  setTheme(localStorage.getItem("boba_ui_theme") || "dark");
+  themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
-    // Slots: which camera sits in each window, plus that window's own mute state
-    let slots = [];
-    try { slots = JSON.parse(localStorage.getItem("boba_stage_slots") || "null") || []; } catch (e) { slots = []; }
-    if (!Array.isArray(slots)) slots = [];
-    slots = slots.map(s => ({
-      cam: CAM_KEYS.includes(s && s.cam) ? s.cam : "",
-      muted: !!(s && s.muted)
-    }));
+  let mode = localStorage.getItem("boba_mode") === "grid" ? "grid" : "spotlight";
+  let spot = avail[0] || null;
+  let picked = new Set(avail.slice(0, 4));
 
-    function padSlots() {
-      while (slots.length < 6) slots.push({ cam: "", muted: false });
-      slots = slots.slice(0, 6);
-    }
-    padSlots();
-    if (!slots.some(s => s.cam)) slots[0].cam = "cam1";
-
-    function saveSlots() {
-      localStorage.setItem("boba_stage_slots", JSON.stringify(slots));
-      localStorage.setItem("boba_stage_count", String(windowCount));
-    }
-
-    // ====== CAMERA LINKS ======
-    // Paste your stream links here once and every visitor gets them.
-    // Leave a camera out and it will have no feed.
-    const CAM_LINKS = {
-      cam1: "",
-      cam2: "",
-      cam3: "",
-      cam4: "https://vdo.ninja/?view=HYXUhTD",
-      cam5: "https://vdo.ninja/?view=CtcXRHm",
-      twitch: "https://www.twitch.tv/b0bbaazz"
-    };
-
-    function camUrl(key) {
-      if (!key) return "";
-      return (CAM_LINKS[key] || "").trim();
-    }
-
-    function columnsFor(n) { return n <= 1 ? 1 : (n <= 4 ? 2 : 3); }
-
-    /* ---------- media builders ---------- */
-    function makeMedia(key) {
-      const url = camUrl(key);
-      if (!url) return null;
-      if (url.includes("twitch.tv")) {
-        let channel = "b0bbaazz";
-        const m = url.match(/channel=([a-zA-Z0-9_]+)/) || url.match(/twitch\.tv\/([a-zA-Z0-9_]+)/);
-        if (m && m[1]) channel = m[1];
-        const host = window.location.hostname || "localhost";
-        const parents = [...new Set([host, "localhost", "127.0.0.1"])].map(d => "parent=" + encodeURIComponent(d)).join("&");
-        const f = document.createElement("iframe");
-        f.src = "https://player.twitch.tv/?channel=" + encodeURIComponent(channel) + "&" + parents + "&autoplay=true";
-        f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
-        f.allowFullscreen = true;
-        return { el: f, kind: "iframe", crossOrigin: true };
-      }
-      if (url.includes("vdo.ninja")) {
-        const f = document.createElement("iframe");
-        f.src = url;
-        f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture; camera; microphone; display-capture";
-        f.allowFullscreen = true;
-        return { el: f, kind: "iframe", crossOrigin: true };
-      }
-      if (url.includes(".m3u8")) {
-        const v = document.createElement("video");
-        v.controls = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        v.crossOrigin = "anonymous";
-        if (window.Hls && Hls.isSupported()) {
-          const hls = new Hls({ enableWorker: true });
-          hls.loadSource(url);
-          hls.attachMedia(v);
-        } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
-          v.src = url;
-        }
-        return { el: v, kind: "video", crossOrigin: false };
-      }
+  function media(key, muted){
+    const u = url(key); if (!u) return null;
+    if (u.includes("twitch.tv")) {
+      const m = u.match(/twitch\.tv\/([a-zA-Z0-9_]+)/);
+      const host = location.hostname || "localhost";
       const f = document.createElement("iframe");
-      f.src = url;
+      f.src = "https://player.twitch.tv/?channel=" + encodeURIComponent(m ? m[1] : "") +
+        "&parent=" + encodeURIComponent(host) + "&autoplay=true" + (muted ? "&muted=true" : "");
       f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
-      f.allowFullscreen = true;
-      return { el: f, kind: "iframe", crossOrigin: true };
+      f.allowFullscreen = true; return f;
     }
-
-    /* ---------- recording ---------- */
-    const active = {};   // index -> { recorder, chunks, name, timer }
-    const recordings = [];  // in-memory list for this visit
-
-    function recordLabel(index) {
-      const key = slots[index] && slots[index].cam;
-      return key ? FEEDS[key] : ("Window " + (index + 1));
+    if (u.includes(".m3u8")) {
+      const v = document.createElement("video");
+      v.controls = true; v.autoplay = true; v.playsInline = true; v.muted = !!muted;
+      if (window.Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(u); h.attachMedia(v); }
+      else v.src = u;
+      return v;
     }
+    const f = document.createElement("iframe");
+    f.src = u;
+    f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true; return f;
+  }
 
-    function startRecording(index) {
-      const cell = gridEl.querySelector('[data-slot="' + index + '"]');
-      if (!cell) { setNote("That window is not on screen."); return; }
-      const media = cell.querySelector("video, iframe");
-      if (!media) { setNote("Nothing playing in that window to record."); return; }
-      if (active[index]) { setNote("That window is already recording."); return; }
+  const stage = document.getElementById("stage");
+  const list = document.getElementById("list");
+  const hint = document.getElementById("hint");
 
-      if (media.tagName === "IFRAME") {
-        setNote("Recording works on direct video feeds (.m3u8 and MP4). A cross-origin player such as Twitch or vdo.ninja cannot be captured by the browser.");
-        return;
-      }
-      if (typeof media.captureStream !== "function") {
-        setNote("This browser cannot capture that feed.");
-        return;
-      }
+  function render(){
+    document.getElementById("mSpot").setAttribute("aria-pressed", mode === "spotlight");
+    document.getElementById("mGrid").setAttribute("aria-pressed", mode === "grid");
+    document.getElementById("liveCount").textContent =
+      avail.length + (avail.length === 1 ? " camera" : " cameras") + " available";
+    hint.textContent = mode === "spotlight"
+      ? "Choose a camera to watch. One plays at a time."
+      : "Choose up to 6 cameras to watch together.";
 
-      let stream;
-      try { stream = media.captureStream(); } catch (e) {
-        setNote("This feed blocks recording in the browser.");
-        return;
-      }
-      const track = stream.getVideoTracks()[0];
-      if (!track || track.muted) {
-        setNote("This feed is copy-protected, so it cannot be recorded.");
-        return;
-      }
+    const shown = mode === "spotlight" ? (spot ? [spot] : []) : [...picked].filter(k => url(k));
+    stage.className = "stage c" + (shown.length <= 1 ? 1 : shown.length <= 4 ? 2 : 3);
+    stage.innerHTML = "";
+    if (!shown.length) {
+      stage.innerHTML = '<div class="empty"><div><strong>Nothing selected</strong>Pick a camera from the list to start watching.</div></div>';
+    }
+    shown.forEach(k => {
+      const cell = document.createElement("div"); cell.className = "cell";
+      const el = media(k, mode === "grid" && shown.length > 1);
+      if (el) cell.appendChild(el);
+      const n = document.createElement("span"); n.className = "name"; n.textContent = FEEDS[k];
+      cell.appendChild(n); stage.appendChild(cell);
+    });
 
-      const mime = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
-        .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
-      if (!mime) { setNote("This browser cannot record video."); return; }
-
-      let rec;
-      try { rec = new MediaRecorder(stream, { mimeType: mime }); }
-      catch (e) { setNote("This feed blocks recording in the browser."); return; }
-
-      const chunks = [];
-      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = () => {
-        const blob = new Blob(chunks, { type: mime.split(";")[0] });
-        const secs = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-        const name = recordLabel(index) + " — " + new Date().toLocaleString();
-        recordings.unshift({ name, secs, blob });
-        renderRecordings();
-        setNote("Saved: " + name);
+    list.innerHTML = "";
+    KEYS.forEach(k => {
+      const on = !!url(k);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "card"; b.disabled = !on;
+      b.setAttribute("aria-pressed", String(mode === "spotlight" ? spot === k : picked.has(k)));
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="t"><b></b><small></small></span>';
+      b.querySelector("b").textContent = FEEDS[k];
+      b.querySelector("small").textContent = on ? "Live now" : "Not available yet";
+      b.onclick = () => {
+        if (mode === "spotlight") spot = k;
+        else if (picked.has(k)) picked.delete(k);
+        else if (picked.size < 6) picked.add(k);
+        render();
       };
+      list.appendChild(b);
+    });
+  }
 
-      const startedAt = Date.now();
-      rec.start(1000);
-      active[index] = { recorder: rec };
-      setNote("Recording " + recordLabel(index) + "…");
-      renderGrid();
-    }
+  document.getElementById("mSpot").onclick = () => { mode = "spotlight"; localStorage.setItem("boba_mode", mode); render(); };
+  document.getElementById("mGrid").onclick = () => { mode = "grid"; localStorage.setItem("boba_mode", mode); render(); };
+  document.getElementById("full").onclick = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (stage.requestFullscreen) stage.requestFullscreen();
+  };
+  render();
+</script>
 
-    function stopRecording(index) {
-      const a = active[index];
-      if (!a) return;
-      try { a.recorder.stop(); } catch (e) {}
-      delete active[index];
-      renderGrid();
-    }
+<style>
+  .lounge{position:fixed;right:20px;bottom:98px;z-index:70;width:min(360px,calc(100vw - 28px));
+    height:min(520px,calc(100vh - 130px));display:flex;flex-direction:column;overflow:hidden;
+    background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:16px;
+    box-shadow:0 18px 44px rgba(0,0,0,.45);transform-origin:100% 100%;
+    transition:opacity .25s ease,transform .3s cubic-bezier(.34,1.56,.64,1),visibility .25s}
+  .lounge.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.85) translateY(12px)}
+  .lounge-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .lounge-top h3{font:400 1.3rem "Instrument Serif",Georgia,serif}
+  .conn{font-size:.72rem;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .conn.on{color:var(--live);border-color:var(--live)}
+  .lounge-id{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line)}
+  .lounge-id strong{color:var(--ink)}
+  .lounge-edit{margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.75rem;font-weight:700}
+  .lounge-edit:hover{border-color:var(--caramel)}
+  .lounge-feed{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .lounge-feed:empty::before{content:"No messages yet. Say hi!";color:var(--muted);font-size:.85rem;margin:auto}
+  .msg{display:flex;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .msg.host{border-color:var(--caramel)}
+  .msg .av{font-size:1.1rem;line-height:1.3}
+  .msg .who{font-size:.76rem;font-weight:800}
+  .msg .role{font-size:.62rem;margin-left:6px;padding:1px 6px;border-radius:4px;background:var(--surface);color:var(--muted)}
+  .msg.host .role{background:var(--caramel);color:var(--caramel-ink)}
+  .msg .tx{font-size:.86rem;word-break:break-word}
+  .lounge-foot{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+  .lounge-foot input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-size:.88rem}
+  .lounge-foot input:focus-visible{outline:2px solid var(--caramel)}
+  .lounge-foot button{background:var(--caramel);color:var(--caramel-ink);border:0;border-radius:999px;padding:0 18px;font-weight:800}
+  @media (max-width:700px){.lounge{right:14px;bottom:calc(152px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 200px))}}
+  @media (prefers-reduced-motion:reduce){.lounge{transition:none}}
+</style>
 
-    function startAll() {
-      let started = 0, skipped = 0;
-      for (let i = 0; i < windowCount; i++) {
-        const cell = gridEl.querySelector('[data-slot="' + i + '"]');
-        const media = cell && cell.querySelector("video, iframe");
-        if (!media || active[i]) { skipped++; continue; }
-        if (media.tagName === "VIDEO" && media.captureStream) { startRecording(i); started++; }
-        else skipped++;
-      }
-      if (!started) setNote("Nothing recordable on screen. Cross-origin players (Twitch, vdo.ninja) cannot be captured.");
-      else setNote("Recording " + started + " window" + (started === 1 ? "" : "s") + (skipped ? ", " + skipped + " skipped." : "."));
-    }
+<aside class="lounge is-hidden" id="loungeChatDrawer" aria-label="Boba lounge chat">
+  <div class="lounge-top"><h3>Boba Lounge Chat</h3><span class="conn" id="chatConnStatus">Connecting…</span></div>
+  <div class="lounge-id"><span>Chatting as <strong id="userBadgePreview"></strong></span><button type="button" class="lounge-edit" id="btnEditUser">Edit</button></div>
+  <div class="lounge-feed" id="chatFeed" aria-live="polite"></div>
+  <div class="lounge-foot">
+    <input type="text" id="chatTextInput" maxlength="180" placeholder="Write a message…" aria-label="Message">
+    <button type="button" id="btnChatSend">Send</button>
+  </div>
+</aside>
 
-    function stopAll() {
-      Object.keys(active).forEach(i => stopRecording(Number(i)));
-      setNote("Stopped all recordings.");
-    }
+<script>
+  (function () {
+    const CHANNEL_ID = "YcmXVUcwZvg4FVv1", ROOM = "observable-bobastream_lounge";
+    const feed = document.getElementById("chatFeed"), input = document.getElementById("chatTextInput");
+    const status = document.getElementById("chatConnStatus"), label = document.getElementById("userBadgePreview");
+    const icon = "🧋";
+    let nick = localStorage.getItem("boba_nick") || ("ChillSipper" + Math.floor(Math.random() * 899 + 100));
+    localStorage.setItem("boba_nick", nick);
+    label.textContent = icon + " " + nick;
 
-    /* ---------- recordings list ---------- */
-    const urls = [];
-    function clearUrls() {
-      while (urls.length) URL.revokeObjectURL(urls.pop());
-    }
-
-    function renderRecordings() {
-      clearUrls();
-      recList.innerHTML = "";
-      recCount.innerText = recordings.length + " saved";
-      if (!recordings.length) {
-        recList.innerHTML = '<div class="stage-note" style="text-align:left;">Nothing recorded yet.</div>';
-        return;
-      }
-      recordings.forEach((r, i) => {
-        const href = URL.createObjectURL(r.blob);
-        urls.push(href);
-        const row = document.createElement("div");
-        row.className = "rec-row";
-        const meta = document.createElement("div");
-        meta.className = "rec-meta";
-        meta.innerHTML = "<strong></strong><span></span>";
-        meta.querySelector("strong").textContent = r.name;
-        meta.querySelector("span").textContent = r.secs + "s · " + (r.blob.size / 1048576).toFixed(1) + " MB";
-        const a = document.createElement("a");
-        a.className = "rec-link";
-        a.href = href;
-        a.download = r.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".webm";
-        a.textContent = "Download";
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "rec-del";
-        del.textContent = "Remove";
-        del.onclick = () => { recordings.splice(i, 1); renderRecordings(); };
-        row.append(meta, a, del);
-        recList.appendChild(row);
-      });
-    }
-
-    function setNote(text) {
-      document.getElementById("recNote").textContent = text;
-    }
-
-    /* ---------- grid ---------- */
-    function renderGrid() {
-      gridEl.className = "stage-grid cols-" + columnsFor(windowCount);
-      gridEl.innerHTML = "";
-
-      for (let i = 0; i < windowCount; i++) {
-        const slot = slots[i];
-        const cell = document.createElement("div");
-        cell.className = "stage-cell";
-        cell.dataset.slot = String(i);
-
-        const media = slot.cam ? makeMedia(slot.cam) : null;
-
-        if (media) {
-          if (media.el.tagName === "VIDEO") {
-            media.el.muted = slot.muted;
-            media.el.volume = slot.muted ? 0 : 1;
-          }
-          cell.appendChild(media.el);
-        } else {
-          cell.classList.add("gray-slot");
-          cell.innerHTML = '<div>Window ' + (i + 1) + '<br />Unused</div>';
-        }
-
-        const hud = document.createElement("div");
-        hud.className = "cell-hud";
-        const name = document.createElement("span");
-        name.className = "cell-name";
-        name.textContent = slot.cam ? FEEDS[slot.cam] : "Empty window";
-        const buttons = document.createElement("div");
-        buttons.className = "cell-buttons";
-
-        const muteBtn = document.createElement("button");
-        muteBtn.type = "button";
-        muteBtn.className = "cell-btn" + (slot.muted ? " is-muted" : "");
-        muteBtn.textContent = slot.muted ? "🔇" : "🔊";
-        muteBtn.title = slot.muted ? "Unmute this window" : "Mute this window";
-        muteBtn.onclick = e => {
-          e.stopPropagation();
-          slot.muted = !slot.muted;
-          saveSlots();
-          renderGrid();
-        };
-
-        const recBtn = document.createElement("button");
-        recBtn.type = "button";
-        recBtn.className = "cell-btn" + (active[i] ? " is-rec" : "");
-        recBtn.innerHTML = active[i] ? '<span class="rec-dot"></span>Stop' : "● Rec";
-        recBtn.title = "Record this window to your device";
-        recBtn.onclick = e => {
-          e.stopPropagation();
-          if (active[i]) stopRecording(i); else startRecording(i);
-        };
-
-        buttons.append(muteBtn, recBtn);
-        hud.append(name, buttons);
-        cell.appendChild(hud);
-        gridEl.appendChild(cell);
-      }
-
-      const used = slots.slice(0, windowCount).filter(s => s.cam).length;
-      gridNote.textContent = used + " of " + windowCount + " window" + (windowCount === 1 ? "" : "s") + " in use, playing at the same time.";
-    }
-
-    /* ---------- pickers ---------- */
-    function renderSizePills() {
-      sizePills.innerHTML = "";
-      SIZES.forEach(n => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "option-pill" + (windowCount === n ? " is-picked" : "");
-        b.textContent = n + (n === 1 ? " Window" : " Windows");
-        b.onclick = () => { windowCount = n; saveSlots(); renderSizePills(); renderGrid(); };
-        sizePills.appendChild(b);
-      });
-    }
-
-    function renderCamPills() {
-      camPills.innerHTML = "";
-      CAM_KEYS.forEach(key => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "option-pill" + (slots.some(s => s.cam === key) ? " is-on" : "");
-        b.textContent = FEEDS[key];
-        b.onclick = () => {
-          const at = slots.findIndex(s => s.cam === key);
-          if (at >= 0) { slots[at].cam = ""; }
-          else {
-            const free = slots.findIndex(s => !s.cam);
-            if (free < 0) { gridNote.textContent = "All " + windowCount + " windows are taken. Add a window or free one first."; return; }
-            slots[free].cam = key;
-            if (free >= windowCount) { windowCount = free + 1; renderSizePills(); }
-          }
-          saveSlots();
-          renderCamPills();
-          renderGrid();
-        };
-        camPills.appendChild(b);
-      });
-    }
-
-    document.getElementById("btnMuteAll").onclick = () => {
-      slots.forEach(s => { if (s.cam) s.muted = true; });
-      saveSlots(); renderGrid();
-      document.getElementById("audioNote").textContent = "All windows muted.";
+    document.getElementById("btnEditUser").onclick = () => {
+      const v = (prompt("Choose a display name (max 20 characters)", nick) || "").trim().slice(0, 20);
+      if (v) { nick = v; localStorage.setItem("boba_nick", nick); label.textContent = icon + " " + nick; }
     };
 
-    document.getElementById("btnUnmuteAll").onclick = () => {
-      slots.forEach(s => { s.muted = false; });
-      saveSlots(); renderGrid();
-      document.getElementById("audioNote").textContent = "All windows unmuted.";
-    };
+    const seen = new Set();
+    function add(m) {
+      if (seen.has(m.id)) return; seen.add(m.id);
+      const host = /^host$/i.test(m.badge || "");
+      const row = document.createElement("div"); row.className = "msg" + (host ? " host" : ""); row.dataset.id = m.id;
+      const av = document.createElement("span"); av.className = "av"; av.textContent = m.avatar || (host ? "🧋" : "🍵");
+      const body = document.createElement("div");
+      const who = document.createElement("div"); who.className = "who";
+      who.textContent = m.name || "Guest";
+      const role = document.createElement("span"); role.className = "role"; role.textContent = m.badge || "Sipper"; who.appendChild(role);
+      const tx = document.createElement("div"); tx.className = "tx"; tx.textContent = m.text;
+      body.append(who, tx); row.append(av, body); feed.appendChild(row);
+      feed.scrollTop = feed.scrollHeight;
+    }
 
-    document.getElementById("btnRecordAll").onclick = startAll;
-    document.getElementById("btnStopAll").onclick = stopAll;
+    let drone = null, ready = false;
+    const Drone = window.Scaledrone || window.ScaleDrone;
+    if (!Drone) { status.textContent = "Offline"; }
+    else {
+      drone = new Drone(CHANNEL_ID, { data: { name: nick, avatar: icon } });
+      drone.on("open", err => {
+        if (err) { status.textContent = "Offline"; return; }
+        status.textContent = "Online"; status.classList.add("on"); ready = true;
+        const room = drone.subscribe(ROOM);
+        room.on("data", d => {
+          if (!d) return;
+          if (d.type === "clear") { feed.innerHTML = ""; seen.clear(); return; }
+          if (d.type === "delete") { seen.delete(d.id); const el = feed.querySelector('[data-id="' + d.id + '"]'); if (el) el.remove(); return; }
+          if (d.id && d.text) add(d);
+        });
+      });
+    }
 
-    renderSizePills();
-    renderCamPills();
-    renderGrid();
-    renderRecordings();
-  </script>
+    function send() {
+      const text = input.value.trim();
+      if (!text || !ready) return;
+      input.value = "";
+      drone.publish({ room: ROOM, message: {
+        id: "msg_" + Math.random().toString(36).slice(2, 9), name: nick, text, badge: "Sipper", avatar: icon, timestamp: Date.now() } });
+    }
+    document.getElementById("btnChatSend").onclick = send;
+    input.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); send(); } };
+  })();
+</script>
+
+<style>
+  .chat-fab{
+    position:fixed; right:20px; bottom:20px; z-index:80;
+    width:62px; height:62px; border-radius:50%;
+    display:grid; place-items:center; padding:0;
+    background:var(--caramel,#D4944B); color:var(--caramel-ink,#1C110A);
+    border:2px solid #271911; cursor:pointer;
+    box-shadow:0 8px 22px rgba(0,0,0,.35);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .chat-fab:hover{ transform:scale(1.08); box-shadow:0 12px 28px rgba(0,0,0,.4); }
+  .chat-fab:active{ transform:scale(.94); }
+  .chat-fab:focus-visible{ outline:3px solid var(--ink,#E8D7C3); outline-offset:3px; }
+  .chat-fab.pop{ animation:fabPop .4s cubic-bezier(.34,1.56,.64,1); }
+
+  /* soft pulse ring, only while the chat is closed */
+  .fab-ring{ position:absolute; inset:-2px; border-radius:50%; border:2px solid var(--caramel,#D4944B);
+    opacity:0; pointer-events:none; animation:fabRing 2.8s ease-out infinite; }
+  .chat-fab.is-open .fab-ring{ animation:none; }
+
+  .fab-icon{ position:absolute; inset:0; display:grid; place-items:center;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .2s ease; }
+  .fab-icon svg{ width:34px; height:34px; overflow:visible; }
+  .fab-open svg{ animation:fabFloat 3.2s ease-in-out infinite; transform-origin:50% 80%; }
+  .fab-close{ opacity:0; transform:rotate(-90deg) scale(.5); }
+  .chat-fab.is-open .fab-open{ opacity:0; transform:rotate(90deg) scale(.5); }
+  .chat-fab.is-open .fab-close{ opacity:1; transform:none; }
+
+  /* tapioca pearls bounce inside the bubble */
+  .pearl{ animation:fabPearl 1.3s ease-in-out infinite; }
+  .pearl:nth-of-type(2){ animation-delay:.18s; }
+  .pearl:nth-of-type(3){ animation-delay:.36s; }
+
+  .fab-badge{ position:absolute; top:-6px; right:-6px; min-width:22px; height:22px; padding:0 6px;
+    border-radius:11px; background:#C94A3E; color:#fff; font:800 12px/22px "Plus Jakarta Sans",system-ui,sans-serif;
+    text-align:center; border:2px solid var(--bg,#130E0B); }
+  .fab-badge[hidden]{ display:none; }
+  .fab-badge.bump{ animation:fabPop .45s cubic-bezier(.34,1.56,.64,1); }
+
+  .fab-tip{ position:fixed; right:92px; bottom:34px; z-index:80; pointer-events:none;
+    background:var(--surface,#221914); color:var(--ink,#F6EFE6);
+    border:1px solid var(--line2,#544135); border-radius:12px; padding:8px 14px;
+    font:700 .82rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif; box-shadow:0 8px 20px rgba(0,0,0,.3);
+    opacity:0; transform:translateX(10px) scale(.95); transition:opacity .35s ease, transform .35s ease; }
+  .fab-tip.show{ opacity:1; transform:none; }
+
+  @media (max-width:700px){
+    .chat-fab{ right:14px; bottom:calc(84px + env(safe-area-inset-bottom,0px)); width:56px; height:56px; }
+    .fab-tip{ right:80px; bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
+  }
+
+  @keyframes fabFloat{ 0%,100%{ transform:translateY(0) rotate(-5deg); } 50%{ transform:translateY(-3px) rotate(5deg); } }
+  @keyframes fabPearl{ 0%,60%,100%{ transform:translateY(0); } 30%{ transform:translateY(-4px); } }
+  @keyframes fabRing{ 0%{ transform:scale(1); opacity:.55; } 70%,100%{ transform:scale(1.55); opacity:0; } }
+  @keyframes fabPop{ 0%{ transform:scale(.8); } 60%{ transform:scale(1.15); } 100%{ transform:scale(1); } }
+
+  @media (prefers-reduced-motion:reduce){
+    .fab-ring,.fab-open svg,.pearl{ animation:none; }
+    .chat-fab,.fab-icon,.fab-tip{ transition:none; }
+  }
+</style>
+
+<button type="button" id="chatFab" class="chat-fab" aria-label="Open lounge chat" aria-controls="loungeChatDrawer" aria-expanded="false">
+  <span class="fab-ring" aria-hidden="true"></span>
+
+  <!-- chat bubble with three bouncing tapioca pearls -->
+  <span class="fab-icon fab-open" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M8 6h24a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-8 6v-6H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"
+            fill="#FBF7F1" stroke="#271911" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle class="pearl" cx="12.5" cy="18" r="2.8" fill="#271911"/>
+      <circle class="pearl" cx="20" cy="18" r="2.8" fill="#271911"/>
+      <circle class="pearl" cx="27.5" cy="18" r="2.8" fill="#271911"/>
+    </svg>
+  </span>
+
+  <span class="fab-icon fab-close" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </svg>
+  </span>
+
+  <span class="fab-badge" hidden>0</span>
+</button>
+<div class="fab-tip" id="chatFabTip" role="status">Chat with the lounge 🧋</div>
+
+<script>
+  (function () {
+    const fab = document.getElementById("chatFab");
+    const tip = document.getElementById("chatFabTip");
+    const badge = fab.querySelector(".fab-badge");
+    const drawer = document.getElementById("loungeChatDrawer");
+    const feed = document.getElementById("chatFeed");
+    const headerBtn = document.getElementById("btnChatDrawer");
+    if (!drawer) return;
+
+    let unread = 0;
+    const isOpen = () => !drawer.classList.contains("is-hidden");
+
+    function sync() {
+      const open = isOpen();
+      fab.classList.toggle("is-open", open);
+      fab.setAttribute("aria-expanded", String(open));
+      fab.setAttribute("aria-label", open ? "Close lounge chat" : "Open lounge chat");
+      if (open) { unread = 0; badge.hidden = true; }
+    }
+
+    fab.addEventListener("click", () => {
+      fab.classList.remove("pop"); void fab.offsetWidth; fab.classList.add("pop");
+      tip.classList.remove("show");
+      if (headerBtn) headerBtn.click(); else drawer.classList.toggle("is-hidden");
+      sync();
+      if (isOpen()) drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // stay in sync when the chat is toggled from the top bar too
+    new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ["class"] });
+
+    // unread count while the chat is closed
+    if (feed) {
+      new MutationObserver(muts => {
+        if (isOpen()) return;
+        unread += muts.reduce((n, m) => n + m.addedNodes.length, 0);
+        if (!unread) return;
+        badge.textContent = unread > 9 ? "9+" : unread;
+        badge.hidden = false;
+        badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
+      }).observe(feed, { childList: true });
+    }
+
+    // friendly hint, once per visit
+    if (!sessionStorage.getItem("boba_fab_tip")) {
+      setTimeout(() => {
+        if (!isOpen()) { tip.classList.add("show"); setTimeout(() => tip.classList.remove("show"), 6000); }
+        sessionStorage.setItem("boba_fab_tip", "1");
+      }, 2000);
+    }
+
+    sync();
+  })();
+</script>
+
 </body>
 </html>
