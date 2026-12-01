@@ -30,6 +30,7 @@
   input[type=text],input[type=password]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem}
   .btn{background:var(--caramel);color:var(--caramel-ink);border:0;border-radius:999px;padding:10px 22px;font-weight:800}
   .btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+  .btn.sm{padding:6px 14px;font-size:.82rem;min-height:unset}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .login{max-width:420px;margin:60px auto;display:grid;gap:12px}
   .stats{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}
@@ -37,22 +38,22 @@
   .big small{display:block;font:700 .78rem "Plus Jakarta Sans",sans-serif;color:var(--muted);margin-top:4px}
   .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--live);margin-right:6px;animation:p 2.4s ease-in-out infinite}
   @keyframes p{50%{opacity:.35}}
-  .row{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
   .row:first-of-type{border-top:0}
   .sw{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:800;color:var(--ink);margin:0;padding-bottom:10px}
   .sw input{width:20px;height:20px;accent-color:var(--caramel)}
-  .pic{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:16px;align-items:start}
-  .pic .box{aspect-ratio:16/9;background:#000;border:1px dashed var(--line2);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center}
-  .pic img{width:100%;height:100%;object-fit:cover;display:block}
-  .pic .acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .cam-off{grid-column:1/-1;margin-top:4px;padding-top:12px;border-top:1px dashed var(--line);display:grid;grid-template-columns:168px 1fr;gap:14px;align-items:center}
+  .thumb{aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.76rem;text-align:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
   .note{color:var(--muted);font-size:.82rem}
   .savebar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
   #msg{font-size:.88rem;font-weight:700}
   #msg.ok{color:var(--live)} #msg.err{color:var(--bad)}
   [hidden]{display:none!important}
-  @media (max-width:720px){.row{grid-template-columns:1fr}.pic{grid-template-columns:1fr}.sw{padding-bottom:0}}
-  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
   @media (max-width:720px){
+    .row,.cam-off{grid-template-columns:1fr}
+    .sw{padding-bottom:0}
     header{padding:12px 14px}
     header .btn{min-height:40px;padding:8px 16px}
     h1{font-size:1.35rem}
@@ -61,6 +62,7 @@
     .login{margin:24px 14px}
     input[type=text],input[type=password]{font-size:16px;padding:12px}
     .btn{min-height:46px}
+    .btn.sm{min-height:36px}
     .sw{min-height:46px}
     .sw input{width:24px;height:24px}
     .big{font-size:2.4rem}
@@ -68,11 +70,12 @@
     .savebar{flex-direction:column;gap:8px;align-items:stretch;text-align:center}
     .savebar .btn{width:100%}
   }
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
   .savebar{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
-<header><h1>Boba’s Stream<small>ADMIN</small></h1><a href="/" class="btn ghost" style="text-decoration:none">View site ↗</a></header>
+<header><h1>Boba’s Stream<small>ADMIN</small></h1><a href="/bobalivebetatesting.html" class="btn ghost" style="text-decoration:none">View test page ↗</a></header>
 
 <main class="login card" id="login">
   <h2>Admin password</h2>
@@ -93,25 +96,10 @@
   </section>
 
   <section class="card">
-    <h2>Stream links</h2>
-    <p class="sub">Paste each link, then switch “Live” off to show the offline picture for that camera.</p>
+    <h2>Cameras &amp; offline pictures</h2>
+    <p class="sub">Set each camera’s link, “Live” state, and individual offline picture (1920 × 1080 JPEG). Changes publish when you press “Save changes”.</p>
     <div id="rows"></div>
-  </section>
-
-  <section class="card">
-    <h2>Offline picture</h2>
-    <p class="sub">Shown whenever a camera is switched off or has no link. Best size: 1920 × 1080 (16:9). Other sizes are cropped to fit.</p>
-    <div class="pic">
-      <div class="box" id="picBox">No picture yet</div>
-      <div>
-        <div class="acts">
-          <button class="btn ghost" type="button" id="pick">Choose picture…</button>
-          <button class="btn ghost" type="button" id="clear">Remove picture</button>
-        </div>
-        <input type="file" id="file" accept="image/*" hidden>
-        <div class="note" id="picNote">It’s saved when you press “Save changes”.</div>
-      </div>
-    </div>
+    <input type="file" id="file" accept="image/*" hidden>
   </section>
 </main>
 
@@ -124,14 +112,17 @@
   document.documentElement.dataset.theme = localStorage.getItem("boba_ui_theme") || "dark";
   const CHANNEL_ID = "YcmXVUcwZvg4FVv1", ROOM = "observable-bobastream_lounge";
   const DEFAULTS = [
-    ["cam1", "All Access Livestream", ""], ["cam2", "Dining Area", ""], ["cam3", "External Den", ""],
-    ["cam4", "PBB Primetime", "https://vdo.ninja/?view=HYXUhTD"], ["cam5", "PBB Extra 3.0", "https://vdo.ninja/?view=CtcXRHm"],
+    ["cam1", "All Access Livestream", ""],
+    ["cam2", "Dining Area", ""],
+    ["cam3", "External Den", ""],
+    ["cam4", "PBB Primetime", "https://vdo.ninja/?view=HYXUhTD"],
+    ["cam5", "PBB Extra 3.0", "https://vdo.ninja/?view=CtcXRHm"],
     ["twitch", "Twitch Livestream", "https://www.twitch.tv/b0bbaazz"]
   ];
   const $ = id => document.getElementById(id);
   let token = sessionStorage.getItem("boba_admin_token") || "";
-  let pendingBlob = null, removeImage = false, hasImage = false, updated = 1;
-  let drone = null, droneReady = false;
+  let pendingBlobs = {}, removeFlags = {}, savedFlags = {}, updated = Date.now();
+  let activePickKey = null, drone = null, droneReady = false;
 
   function say(text, kind) { const m = $("msg"); m.textContent = text; m.className = kind || ""; }
   const api = (path, opts = {}) => fetch(path, {
@@ -166,6 +157,38 @@
   $("tok").onkeydown = e => { if (e.key === "Enter") unlock($("tok").value); };
   if (token) unlock(token);
 
+  function renderThumb(box, src, label) {
+    box.innerHTML = "";
+    if (src) {
+      const img = document.createElement("img");
+      img.alt = label;
+      img.src = src;
+      box.appendChild(img);
+    } else {
+      box.textContent = label;
+    }
+  }
+
+  function syncCamPreview(k) {
+    const row = $("rows").querySelector(`.row[data-k="${k}"]`);
+    if (!row) return;
+    const box = row.querySelector(".thumb");
+    const note = row.querySelector(".cam-note");
+    if (pendingBlobs[k]) {
+      renderThumb(box, URL.createObjectURL(pendingBlobs[k]), `${k} offline preview`);
+      note.textContent = `Ready (${Math.round(pendingBlobs[k].size / 1024)} KB). Press “Save changes” to publish.`;
+    } else if (removeFlags[k]) {
+      renderThumb(box, "", "Removed on save");
+      note.textContent = "Custom offline picture will be removed when you press “Save changes”.";
+    } else if (savedFlags[k]) {
+      renderThumb(box, `/api/offline-image?cam=${encodeURIComponent(k)}&v=${updated}`, `${k} offline preview`);
+      note.textContent = "Custom offline picture saved for this camera.";
+    } else {
+      renderThumb(box, "", "No custom picture");
+      note.textContent = "No custom offline picture set for this camera yet.";
+    }
+  }
+
   async function loadConfig() {
     let cfg = {};
     try {
@@ -173,62 +196,67 @@
       if (res.ok) cfg = await res.json();
     } catch (e) {}
     const cams = cfg.cameras || {};
+    const imgs = cfg.offlineImages || {};
+    updated = cfg.updated || Date.now();
+    pendingBlobs = {};
+    removeFlags = {};
+    savedFlags = {};
     $("rows").innerHTML = "";
+
     DEFAULTS.forEach(([k, defName, defUrl]) => {
       const v = cams[k] || { name: defName, url: defUrl, online: !!defUrl };
-      const row = document.createElement("div"); row.className = "row"; row.dataset.k = k;
-      row.innerHTML = '<div><label>Name</label><input type="text" class="nm" maxlength="60"></div>' +
+      savedFlags[k] = !!imgs[k];
+      const row = document.createElement("div");
+      row.className = "row";
+      row.dataset.k = k;
+      row.innerHTML =
+        '<div><label>Name</label><input type="text" class="nm" maxlength="60"></div>' +
         '<div><label>Link</label><input type="text" class="ln" placeholder="https://…" spellcheck="false"></div>' +
-        '<label class="sw"><input type="checkbox" class="on"><span>Live</span></label>';
+        '<label class="sw"><input type="checkbox" class="on"><span>Live</span></label>' +
+        '<div class="cam-off">' +
+          '<div class="thumb">No custom picture</div>' +
+          '<div>' +
+            '<div class="acts">' +
+              '<button type="button" class="btn ghost sm pick-cam">Choose picture…</button>' +
+              '<button type="button" class="btn ghost sm clr-cam">Remove picture</button>' +
+            '</div>' +
+            '<div class="note cam-note"></div>' +
+          '</div>' +
+        '</div>';
       row.querySelector(".nm").value = v.name || defName;
       row.querySelector(".ln").value = v.url || "";
       row.querySelector(".on").checked = v.online !== false;
+      row.querySelector(".pick-cam").onclick = () => {
+        activePickKey = k;
+        $("file").click();
+      };
+      row.querySelector(".clr-cam").onclick = () => {
+        delete pendingBlobs[k];
+        removeFlags[k] = true;
+        syncCamPreview(k);
+      };
       $("rows").appendChild(row);
+      syncCamPreview(k);
     });
-    hasImage = !!cfg.offlineImage;
-    updated = cfg.updated || Date.now();
-    pendingBlob = null;
-    removeImage = false;
-    $("picNote").textContent = "It’s saved when you press “Save changes”.";
-    showPic(hasImage ? "/api/offline-image?v=" + updated : "");
   }
 
-  function showPic(src) {
-    $("picBox").innerHTML = "";
-    if (src) {
-      const i = document.createElement("img");
-      i.alt = "Offline picture preview";
-      i.src = src;
-      $("picBox").appendChild(i);
-    } else {
-      $("picBox").textContent = "No picture yet";
-    }
-  }
-
-  $("pick").onclick = () => $("file").click();
   $("file").onchange = async e => {
     const f = e.target.files[0];
+    const k = activePickKey;
     e.target.value = "";
-    if (!f) return;
+    if (!f || !k) return;
     try {
-      pendingBlob = await toJpeg(f);
-      if (pendingBlob.size > 5_000_000) {
-        pendingBlob = null;
+      const blob = await toJpeg(f);
+      if (blob.size > 5_000_000) {
         say("Processed image is over 5 MB; pick a smaller picture.", "err");
         return;
       }
-      removeImage = false;
-      showPic(URL.createObjectURL(pendingBlob));
-      $("picNote").textContent = "Ready: 1920 × 1080 (" + Math.round(pendingBlob.size / 1024) + " KB). Press “Save changes” to publish.";
+      pendingBlobs[k] = blob;
+      removeFlags[k] = false;
+      syncCamPreview(k);
     } catch (err) {
       say("That file couldn’t be read as a picture.", "err");
     }
-  };
-  $("clear").onclick = () => {
-    pendingBlob = null;
-    removeImage = true;
-    showPic("");
-    $("picNote").textContent = "The picture will be removed when you press “Save changes”.";
   };
 
   function toJpeg(file) {
@@ -253,51 +281,58 @@
 
   $("save").onclick = async () => {
     const cameras = {};
+    const offlineImages = {};
     for (const row of $("rows").children) {
+      const k = row.dataset.k;
       const url = row.querySelector(".ln").value.trim();
       if (url && !/^https:\/\//i.test(url)) {
         say("Links must start with https://", "err");
         row.querySelector(".ln").focus();
         return;
       }
-      cameras[row.dataset.k] = {
+      cameras[k] = {
         name: row.querySelector(".nm").value.trim(),
         url,
         online: row.querySelector(".on").checked
       };
+      offlineImages[k] = !!savedFlags[k];
     }
+
     $("save").disabled = true;
     say("Saving…");
     try {
-      let img = hasImage;
-      if (pendingBlob) {
-        const r = await api("/api/offline-image", {
+      for (const k of Object.keys(pendingBlobs)) {
+        const r = await api(`/api/offline-image?cam=${encodeURIComponent(k)}`, {
           method: "PUT",
           headers: { "Content-Type": "image/jpeg" },
-          body: pendingBlob
+          body: pendingBlobs[k]
         });
-        if (!r.ok) throw new Error(await readError(r, "picture upload failed"));
-        img = true;
-      } else if (removeImage) {
-        const r = await api("/api/offline-image", { method: "DELETE" });
-        if (!r.ok) throw new Error(await readError(r, "picture remove failed"));
-        img = false;
+        if (!r.ok) throw new Error(await readError(r, `${k} picture upload failed`));
+        offlineImages[k] = true;
       }
+      for (const k of Object.keys(removeFlags)) {
+        if (!removeFlags[k]) continue;
+        const r = await api(`/api/offline-image?cam=${encodeURIComponent(k)}`, { method: "DELETE" });
+        if (!r.ok) throw new Error(await readError(r, `${k} picture remove failed`));
+        offlineImages[k] = false;
+      }
+
       const r = await api("/api/config", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cameras, offlineImage: img })
+        body: JSON.stringify({ cameras, offlineImages })
       });
       if (!r.ok) throw new Error(await readError(r, "save failed"));
       const out = await r.json();
-      hasImage = img;
+
+      savedFlags = { ...offlineImages };
       updated = out.updated || Date.now();
-      pendingBlob = null;
-      removeImage = false;
-      showPic(img ? "/api/offline-image?v=" + updated : "");
-      $("picNote").textContent = "It’s saved when you press “Save changes”.";
+      pendingBlobs = {};
+      removeFlags = {};
+      for (const k of Object.keys(savedFlags)) syncCamPreview(k);
+
       if (droneReady) drone.publish({ room: ROOM, message: { type: "config_updated" } });
-      say("Saved. Open bobalivebetatesting.html to verify offline cameras and the picture.", "ok");
+      say("Saved. Open bobalivebetatesting.html to check each camera’s offline picture.", "ok");
     } catch (err) {
       say("Couldn’t save: " + err.message, "err");
     }
