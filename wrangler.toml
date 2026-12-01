@@ -5,3 +5,7 @@ compatibility_date = "2026-11-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "BOBA_KV"
+id = "890da0a0d4304fe6920f7430b7b2a27a"
