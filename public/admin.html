@@ -134,14 +134,30 @@
   let drone = null, droneReady = false;
 
   function say(text, kind) { const m = $("msg"); m.textContent = text; m.className = kind || ""; }
-  const api = (path, opts = {}) => fetch(path, { ...opts, headers: { ...(opts.headers || {}), Authorization: "Bearer " + token } });
+  const api = (path, opts = {}) => fetch(path, {
+    cache: "no-store",
+    ...opts,
+    headers: { ...(opts.headers || {}), Authorization: "Bearer " + token }
+  });
+
+  async function readError(res, fallback) {
+    try {
+      const data = await res.json();
+      if (data && data.error) return data.error;
+    } catch (_) {}
+    return `${fallback} (HTTP ${res.status})`;
+  }
 
   async function unlock(t) {
-    token = t;
+    token = (t || "").trim();
+    if (!token) { $("loginMsg").textContent = "Enter your ADMIN_TOKEN first."; return; }
     try {
       const r = await api("/api/verify");
       if (!r.ok) { $("loginMsg").textContent = "That password didn’t work."; return; }
-    } catch (e) { $("loginMsg").textContent = "Can’t reach the server (/api is not set up yet?)."; return; }
+    } catch (e) {
+      $("loginMsg").textContent = "Can’t reach /api/verify. Make sure the Worker is running and routed.";
+      return;
+    }
     sessionStorage.setItem("boba_admin_token", token);
     $("login").hidden = true; $("app").hidden = false; $("savebar").hidden = false;
     await loadConfig(); startDrone();
@@ -152,7 +168,10 @@
 
   async function loadConfig() {
     let cfg = {};
-    try { cfg = await (await fetch("/api/config", { cache: "no-store" })).json(); } catch (e) {}
+    try {
+      const res = await fetch("/api/config", { cache: "no-store" });
+      if (res.ok) cfg = await res.json();
+    } catch (e) {}
     const cams = cfg.cameras || {};
     $("rows").innerHTML = "";
     DEFAULTS.forEach(([k, defName, defUrl]) => {
@@ -166,39 +185,69 @@
       row.querySelector(".on").checked = v.online !== false;
       $("rows").appendChild(row);
     });
-    hasImage = !!cfg.offlineImage; updated = cfg.updated || 1; pendingBlob = null; removeImage = false;
+    hasImage = !!cfg.offlineImage;
+    updated = cfg.updated || Date.now();
+    pendingBlob = null;
+    removeImage = false;
+    $("picNote").textContent = "It’s saved when you press “Save changes”.";
     showPic(hasImage ? "/api/offline-image?v=" + updated : "");
   }
 
   function showPic(src) {
     $("picBox").innerHTML = "";
-    if (src) { const i = document.createElement("img"); i.alt = "Offline picture preview"; i.src = src; $("picBox").appendChild(i); }
-    else $("picBox").textContent = "No picture yet";
+    if (src) {
+      const i = document.createElement("img");
+      i.alt = "Offline picture preview";
+      i.src = src;
+      $("picBox").appendChild(i);
+    } else {
+      $("picBox").textContent = "No picture yet";
+    }
   }
 
   $("pick").onclick = () => $("file").click();
   $("file").onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
     try {
-      pendingBlob = await toJpeg(f); removeImage = false;
+      pendingBlob = await toJpeg(f);
+      if (pendingBlob.size > 5_000_000) {
+        pendingBlob = null;
+        say("Processed image is over 5 MB; pick a smaller picture.", "err");
+        return;
+      }
+      removeImage = false;
       showPic(URL.createObjectURL(pendingBlob));
-      $("picNote").textContent = "Resized to 1920 × 1080 (" + Math.round(pendingBlob.size / 1024) + " KB). Press “Save changes” to publish it.";
-    } catch (err) { say("That file couldn’t be read as a picture.", "err"); }
+      $("picNote").textContent = "Ready: 1920 × 1080 (" + Math.round(pendingBlob.size / 1024) + " KB). Press “Save changes” to publish.";
+    } catch (err) {
+      say("That file couldn’t be read as a picture.", "err");
+    }
   };
-  $("clear").onclick = () => { pendingBlob = null; removeImage = true; showPic(""); $("picNote").textContent = "The picture will be removed when you press “Save changes”."; };
+  $("clear").onclick = () => {
+    pendingBlob = null;
+    removeImage = true;
+    showPic("");
+    $("picNote").textContent = "The picture will be removed when you press “Save changes”.";
+  };
 
   function toJpeg(file) {
     return new Promise((res, rej) => {
       const img = new Image();
+      const objUrl = URL.createObjectURL(file);
       img.onload = () => {
         const c = document.createElement("canvas"); c.width = 1920; c.height = 1080;
         const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1920, 1080);
         const r = Math.max(1920 / img.width, 1080 / img.height), w = img.width * r, h = img.height * r;
         x.drawImage(img, (1920 - w) / 2, (1080 - h) / 2, w, h);
-        URL.revokeObjectURL(img.src);
-        c.toBlob(b => b ? res(b) : rej(), "image/jpeg", 0.85);
+        URL.revokeObjectURL(objUrl);
+        c.toBlob(b => b ? res(b) : rej(new Error("canvas export failed")), "image/jpeg", 0.85);
       };
-      img.onerror = rej; img.src = URL.createObjectURL(file);
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        rej(new Error("image load failed"));
+      };
+      img.src = objUrl;
     });
   }
 
@@ -206,37 +255,69 @@
     const cameras = {};
     for (const row of $("rows").children) {
       const url = row.querySelector(".ln").value.trim();
-      if (url && !/^https:\/\//i.test(url)) { say("Links must start with https://", "err"); row.querySelector(".ln").focus(); return; }
-      cameras[row.dataset.k] = { name: row.querySelector(".nm").value.trim(), url, online: row.querySelector(".on").checked };
+      if (url && !/^https:\/\//i.test(url)) {
+        say("Links must start with https://", "err");
+        row.querySelector(".ln").focus();
+        return;
+      }
+      cameras[row.dataset.k] = {
+        name: row.querySelector(".nm").value.trim(),
+        url,
+        online: row.querySelector(".on").checked
+      };
     }
-    $("save").disabled = true; say("Saving…");
+    $("save").disabled = true;
+    say("Saving…");
     try {
       let img = hasImage;
       if (pendingBlob) {
-        const r = await api("/api/offline-image", { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: pendingBlob });
-        if (!r.ok) throw new Error((await r.json()).error || "picture upload failed");
+        const r = await api("/api/offline-image", {
+          method: "PUT",
+          headers: { "Content-Type": "image/jpeg" },
+          body: pendingBlob
+        });
+        if (!r.ok) throw new Error(await readError(r, "picture upload failed"));
         img = true;
-      } else if (removeImage) { await api("/api/offline-image", { method: "DELETE" }); img = false; }
-      const r = await api("/api/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cameras, offlineImage: img }) });
+      } else if (removeImage) {
+        const r = await api("/api/offline-image", { method: "DELETE" });
+        if (!r.ok) throw new Error(await readError(r, "picture remove failed"));
+        img = false;
+      }
+      const r = await api("/api/config", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cameras, offlineImage: img })
+      });
+      if (!r.ok) throw new Error(await readError(r, "save failed"));
       const out = await r.json();
-      if (!r.ok) throw new Error(out.error || "save failed");
-      hasImage = img; updated = out.updated; pendingBlob = null; removeImage = false;
+      hasImage = img;
+      updated = out.updated || Date.now();
+      pendingBlob = null;
+      removeImage = false;
       showPic(img ? "/api/offline-image?v=" + updated : "");
-      if (droneReady) drone.publish({ room: ROOM, message: { type: "config_updated" } });   // tells open tabs to refresh now
-      say("Saved. New visitors get it immediately; people already on the site update within seconds.", "ok");
-    } catch (err) { say("Couldn’t save: " + err.message, "err"); }
+      $("picNote").textContent = "It’s saved when you press “Save changes”.";
+      if (droneReady) drone.publish({ room: ROOM, message: { type: "config_updated" } });
+      say("Saved. Open bobalivebetatesting.html to verify offline cameras and the picture.", "ok");
+    } catch (err) {
+      say("Couldn’t save: " + err.message, "err");
+    }
     $("save").disabled = false;
   };
 
   function startDrone() {
     const D = window.Scaledrone || window.ScaleDrone;
-    if (!D) return;
+    if (!D || drone) return;
     let count = 1, peak = 0;
     drone = new D(CHANNEL_ID);
     drone.on("open", err => {
       if (err) return;
       const room = drone.subscribe(ROOM);
-      const show = () => { const n = Math.max(0, count - 1); $("now").textContent = n; peak = Math.max(peak, n); $("peak").textContent = peak; };
+      const show = () => {
+        const n = Math.max(0, count - 1);
+        $("now").textContent = n;
+        peak = Math.max(peak, n);
+        $("peak").textContent = peak;
+      };
       room.on("members", m => { count = m.length; show(); });
       room.on("member_join", () => { count++; show(); });
       room.on("member_leave", () => { count = Math.max(1, count - 1); show(); });
