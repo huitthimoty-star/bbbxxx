@@ -5,9 +5,17 @@ const json = (o, s = 200) =>
   });
 
 const CAMS = ["cam1", "cam2", "cam3", "cam4", "cam5", "twitch"];
+const imgKey = cam => (cam === "default" ? "offline-image" : `offline-image:${cam}`);
+
+function parseCam(urlObj) {
+  const cam = (urlObj.searchParams.get("cam") || "default").trim().toLowerCase();
+  if (cam === "default") return "default";
+  return CAMS.includes(cam) ? cam : null;
+}
 
 export async function handleApi(req, env) {
-  const p = new URL(req.url).pathname;
+  const u = new URL(req.url);
+  const p = u.pathname;
   if (!p.startsWith("/api/")) return null;
   const authed = !!env.ADMIN_TOKEN && req.headers.get("authorization") === "Bearer " + env.ADMIN_TOKEN;
 
@@ -31,6 +39,7 @@ export async function handleApi(req, env) {
         return json({ error: "bad json" }, 400);
       }
       const cameras = {};
+      const offlineImages = {};
       for (const k of CAMS) {
         const c = (body.cameras || {})[k];
         if (!c) continue;
@@ -43,18 +52,31 @@ export async function handleApi(req, env) {
           url: url.slice(0, 500),
           online: c.online !== false
         };
+        offlineImages[k] = !!(body.offlineImages && body.offlineImages[k]);
       }
-      const cfg = { cameras, offlineImage: !!body.offlineImage, updated: Date.now() };
+      const cfg = {
+        cameras,
+        offlineImage: !!body.offlineImage,
+        offlineImages,
+        updated: Date.now()
+      };
       await env.BOBA_KV.put("config", JSON.stringify(cfg));
       return json({ ok: true, updated: cfg.updated });
     }
   }
 
   if (p === "/api/offline-image") {
+    const cam = parseCam(u);
+    if (!cam) return json({ error: "invalid camera" }, 400);
+    const key = imgKey(cam);
+
     if (req.method === "GET") {
-      const buf = await env.BOBA_KV.get("offline-image", "arrayBuffer");
+      let buf = await env.BOBA_KV.get(key, "arrayBuffer");
+      if (!buf && cam !== "default") {
+        buf = await env.BOBA_KV.get("offline-image", "arrayBuffer");
+      }
       return buf
-        ? new Response(buf, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=600" } })
+        ? new Response(buf, { headers: { "content-type": "image/jpeg", "cache-control": "no-store" } })
         : new Response("", { status: 404 });
     }
     if (!authed) return json({ error: "unauthorized" }, 401);
@@ -63,12 +85,12 @@ export async function handleApi(req, env) {
       const b = new Uint8Array(buf);
       if (!b.length || b.length > 5_000_000) return json({ error: "image must be under 5 MB" }, 413);
       if (b[0] !== 0xff || b[1] !== 0xd8) return json({ error: "image must be a JPEG" }, 415);
-      await env.BOBA_KV.put("offline-image", buf);
-      return json({ ok: true });
+      await env.BOBA_KV.put(key, buf);
+      return json({ ok: true, cam });
     }
     if (req.method === "DELETE") {
-      await env.BOBA_KV.delete("offline-image");
-      return json({ ok: true });
+      await env.BOBA_KV.delete(key);
+      return json({ ok: true, cam });
     }
   }
 

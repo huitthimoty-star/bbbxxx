@@ -45,14 +45,17 @@
   .cam-off{grid-column:1/-1;margin-top:4px;padding-top:12px;border-top:1px dashed var(--line);display:grid;grid-template-columns:168px 1fr;gap:14px;align-items:center}
   .thumb{aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.76rem;text-align:center}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .pic{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:16px;align-items:start}
+  .pic .box{aspect-ratio:16/9;background:#000;border:1px dashed var(--line2);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center}
+  .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .pic .acts,.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
   .note{color:var(--muted);font-size:.82rem}
   .savebar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
   #msg{font-size:.88rem;font-weight:700}
   #msg.ok{color:var(--live)} #msg.err{color:var(--bad)}
   [hidden]{display:none!important}
   @media (max-width:720px){
-    .row,.cam-off{grid-template-columns:1fr}
+    .row,.cam-off,.pic{grid-template-columns:1fr}
     .sw{padding-bottom:0}
     header{padding:12px 14px}
     header .btn{min-height:40px;padding:8px 16px}
@@ -75,7 +78,7 @@
 </style>
 </head>
 <body>
-<header><h1>Boba’s Stream<small>ADMIN</small></h1><a href="/bobalivebetatesting.html" class="btn ghost" style="text-decoration:none">View test page ↗</a></header>
+<header><h1>Boba’s Stream<small>ADMIN</small></h1><a href="/bobalivebetatesting.html" class="btn ghost" style="text-decoration:none">View site ↗</a></header>
 
 <main class="login card" id="login">
   <h2>Admin password</h2>
@@ -96,10 +99,25 @@
   </section>
 
   <section class="card">
-    <h2>Cameras &amp; offline pictures</h2>
-    <p class="sub">Set each camera’s link, “Live” state, and individual offline picture (1920 × 1080 JPEG). Changes publish when you press “Save changes”.</p>
+    <h2>Stream links &amp; per-camera offline pictures</h2>
+    <p class="sub">Paste each link, switch “Live” off to mark a camera offline, and set individual offline pictures one camera at a time.</p>
     <div id="rows"></div>
     <input type="file" id="file" accept="image/*" hidden>
+  </section>
+
+  <section class="card">
+    <h2>Default offline picture (fallback)</h2>
+    <p class="sub">Shown whenever an offline camera doesn’t have its own offline picture above. Best size: 1920 × 1080 (16:9).</p>
+    <div class="pic">
+      <div class="box" id="picBox">No default picture yet</div>
+      <div>
+        <div class="acts">
+          <button class="btn ghost" type="button" id="pickDefault">Choose default picture…</button>
+          <button class="btn ghost" type="button" id="clearDefault">Remove default picture</button>
+        </div>
+        <div class="note" id="picNote">It’s saved when you press “Save changes”.</div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -121,8 +139,23 @@
   ];
   const $ = id => document.getElementById(id);
   let token = sessionStorage.getItem("boba_admin_token") || "";
-  let pendingBlobs = {}, removeFlags = {}, savedFlags = {}, updated = Date.now();
-  let activePickKey = null, drone = null, droneReady = false;
+  let pendingBlobs = {}, removeFlags = {}, savedFlags = {};
+  let defaultPending = null, defaultRemove = false, hasDefaultImg = false;
+  let updated = Date.now(), activePickKey = null, drone = null, droneReady = false;
+  const blobUrls = {};
+
+  function setBlobUrl(key, blob) {
+    if (blobUrls[key]) URL.revokeObjectURL(blobUrls[key]);
+    blobUrls[key] = URL.createObjectURL(blob);
+    return blobUrls[key];
+  }
+
+  function clearBlobUrl(key) {
+    if (blobUrls[key]) {
+      URL.revokeObjectURL(blobUrls[key]);
+      delete blobUrls[key];
+    }
+  }
 
   function say(text, kind) { const m = $("msg"); m.textContent = text; m.className = kind || ""; }
   const api = (path, opts = {}) => fetch(path, {
@@ -169,23 +202,45 @@
     }
   }
 
+  function syncDefaultPreview() {
+    if (defaultPending) {
+      renderThumb($("picBox"), setBlobUrl("default", defaultPending), "Default offline preview");
+      $("picNote").textContent = `Ready: 1920 × 1080 (${Math.round(defaultPending.size / 1024)} KB). Press “Save changes” to publish.`;
+    } else if (defaultRemove) {
+      clearBlobUrl("default");
+      renderThumb($("picBox"), "", "Removed on save");
+      $("picNote").textContent = "Default picture will be removed when you press “Save changes”.";
+    } else if (hasDefaultImg) {
+      clearBlobUrl("default");
+      renderThumb($("picBox"), `/api/offline-image?cam=default&v=${updated}&t=${Date.now()}`, "Default offline preview");
+      $("picNote").textContent = "Default offline picture is active.";
+    } else {
+      clearBlobUrl("default");
+      renderThumb($("picBox"), "", "No default picture yet");
+      $("picNote").textContent = "It’s saved when you press “Save changes”.";
+    }
+  }
+
   function syncCamPreview(k) {
     const row = $("rows").querySelector(`.row[data-k="${k}"]`);
     if (!row) return;
     const box = row.querySelector(".thumb");
     const note = row.querySelector(".cam-note");
     if (pendingBlobs[k]) {
-      renderThumb(box, URL.createObjectURL(pendingBlobs[k]), `${k} offline preview`);
+      renderThumb(box, setBlobUrl(k, pendingBlobs[k]), `${k} offline preview`);
       note.textContent = `Ready (${Math.round(pendingBlobs[k].size / 1024)} KB). Press “Save changes” to publish.`;
     } else if (removeFlags[k]) {
+      clearBlobUrl(k);
       renderThumb(box, "", "Removed on save");
       note.textContent = "Custom offline picture will be removed when you press “Save changes”.";
     } else if (savedFlags[k]) {
-      renderThumb(box, `/api/offline-image?cam=${encodeURIComponent(k)}&v=${updated}`, `${k} offline preview`);
+      clearBlobUrl(k);
+      renderThumb(box, `/api/offline-image?cam=${encodeURIComponent(k)}&v=${updated}&t=${Date.now()}`, `${k} offline preview`);
       note.textContent = "Custom offline picture saved for this camera.";
     } else {
-      renderThumb(box, "", "No custom picture");
-      note.textContent = "No custom offline picture set for this camera yet.";
+      clearBlobUrl(k);
+      renderThumb(box, "", "Uses default");
+      note.textContent = "Uses the default offline picture (or text screen if none).";
     }
   }
 
@@ -201,6 +256,9 @@
     pendingBlobs = {};
     removeFlags = {};
     savedFlags = {};
+    defaultPending = null;
+    defaultRemove = false;
+    hasDefaultImg = !!cfg.offlineImage;
     $("rows").innerHTML = "";
 
     DEFAULTS.forEach(([k, defName, defUrl]) => {
@@ -214,7 +272,7 @@
         '<div><label>Link</label><input type="text" class="ln" placeholder="https://…" spellcheck="false"></div>' +
         '<label class="sw"><input type="checkbox" class="on"><span>Live</span></label>' +
         '<div class="cam-off">' +
-          '<div class="thumb">No custom picture</div>' +
+          '<div class="thumb">Uses default</div>' +
           '<div>' +
             '<div class="acts">' +
               '<button type="button" class="btn ghost sm pick-cam">Choose picture…</button>' +
@@ -238,7 +296,11 @@
       $("rows").appendChild(row);
       syncCamPreview(k);
     });
+    syncDefaultPreview();
   }
+
+  $("pickDefault").onclick = () => { activePickKey = "default"; $("file").click(); };
+  $("clearDefault").onclick = () => { defaultPending = null; defaultRemove = true; syncDefaultPreview(); };
 
   $("file").onchange = async e => {
     const f = e.target.files[0];
@@ -251,9 +313,15 @@
         say("Processed image is over 5 MB; pick a smaller picture.", "err");
         return;
       }
-      pendingBlobs[k] = blob;
-      removeFlags[k] = false;
-      syncCamPreview(k);
+      if (k === "default") {
+        defaultPending = blob;
+        defaultRemove = false;
+        syncDefaultPreview();
+      } else {
+        pendingBlobs[k] = blob;
+        removeFlags[k] = false;
+        syncCamPreview(k);
+      }
     } catch (err) {
       say("That file couldn’t be read as a picture.", "err");
     }
@@ -301,6 +369,21 @@
     $("save").disabled = true;
     say("Saving…");
     try {
+      let defImg = hasDefaultImg;
+      if (defaultPending) {
+        const r = await api("/api/offline-image?cam=default", {
+          method: "PUT",
+          headers: { "Content-Type": "image/jpeg" },
+          body: defaultPending
+        });
+        if (!r.ok) throw new Error(await readError(r, "default picture upload failed"));
+        defImg = true;
+      } else if (defaultRemove) {
+        const r = await api("/api/offline-image?cam=default", { method: "DELETE" });
+        if (!r.ok) throw new Error(await readError(r, "default picture remove failed"));
+        defImg = false;
+      }
+
       for (const k of Object.keys(pendingBlobs)) {
         const r = await api(`/api/offline-image?cam=${encodeURIComponent(k)}`, {
           method: "PUT",
@@ -320,19 +403,23 @@
       const r = await api("/api/config", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cameras, offlineImages })
+        body: JSON.stringify({ cameras, offlineImage: defImg, offlineImages })
       });
       if (!r.ok) throw new Error(await readError(r, "save failed"));
       const out = await r.json();
 
+      hasDefaultImg = defImg;
+      defaultPending = null;
+      defaultRemove = false;
       savedFlags = { ...offlineImages };
       updated = out.updated || Date.now();
       pendingBlobs = {};
       removeFlags = {};
+      syncDefaultPreview();
       for (const k of Object.keys(savedFlags)) syncCamPreview(k);
 
       if (droneReady) drone.publish({ room: ROOM, message: { type: "config_updated" } });
-      say("Saved. Open bobalivebetatesting.html to check each camera’s offline picture.", "ok");
+      say("Saved. Open bobalivebetatesting.html to check each camera.", "ok");
     } catch (err) {
       say("Couldn’t save: " + err.message, "err");
     }
