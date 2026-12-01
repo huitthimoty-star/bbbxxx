@@ -160,7 +160,7 @@
 
   const KEYS = Object.keys(FEEDS);
   const url = k => (CAM_LINKS[k] || "").trim();
-  let ONLINE = {}, OFFLINE_IMG = "", OFFLINE_IMGS = {}, CFG_VER = Date.now(), touched = false;
+  let ONLINE = {}, OFFLINE_IMG = "", OFFLINE_IMGS = {}, CFG_VER = Date.now(), touched = false, lastStageSig = "";
   const isOnline = k => !!url(k) && ONLINE[k] !== false;
   const defaultPicks = () => { const on = KEYS.filter(isOnline); return on.length ? on : KEYS; };
 
@@ -213,6 +213,12 @@
       : "Choose up to 6 cameras to watch together.";
 
     const shown = mode === "spotlight" ? (spot ? [spot] : []) : [...picked];
+    const muteAll = mode === "grid" && shown.length > 1;
+    const sig = mode + "|" + shown.map(k => isOnline(k)
+      ? [k, "live", url(k), muteAll, FEEDS[k]].join("~")
+      : [k, "off", OFFLINE_IMGS[k] || OFFLINE_IMG, CFG_VER, FEEDS[k]].join("~")).join("||");
+    if (sig !== lastStageSig) {          // unchanged -> leave the playing videos alone (no reload, no black flash)
+    lastStageSig = sig;
     stage.className = "stage c" + (shown.length <= 1 ? 1 : shown.length <= 4 ? 2 : 3);
     stage.innerHTML = "";
     if (!shown.length) {
@@ -225,6 +231,7 @@
       const n = document.createElement("span"); n.className = "name"; n.textContent = FEEDS[k];
       cell.appendChild(n); stage.appendChild(cell);
     });
+    }
 
     list.innerHTML = "";
     KEYS.forEach(k => {
@@ -258,7 +265,7 @@
   function withBust(src) {
     if (!src) return "";
     const sep = src.includes("?") ? "&" : "?";
-    return src + sep + "v=" + CFG_VER + "&r=" + Date.now();
+    return src + sep + "v=" + CFG_VER;
   }
 
   function offlineEl(k) {
@@ -288,12 +295,12 @@
   }
 
   let lastCfg = "";
-  async function loadConfig(force = false) {
+  async function loadConfig() {
     try {
       const r = await fetch("/api/config?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) return;
       const txt = await r.text();
-      if (!force && txt === lastCfg) return;
+      if (txt === lastCfg) return;
       lastCfg = txt;
       const c = JSON.parse(txt) || {};
       CFG_VER = c.updated || Date.now();
@@ -313,10 +320,10 @@
       render();
     } catch (e) {}
   }
-  window.bobaRefreshConfig = () => loadConfig(true);
+  window.bobaRefreshConfig = loadConfig;
   render();
-  loadConfig(true);
-  setInterval(() => loadConfig(true), 30000);
+  loadConfig();
+  setInterval(loadConfig, 30000);
 </script>
 
 <style>
