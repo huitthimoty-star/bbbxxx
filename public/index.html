@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boba’s Stream</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,10 +61,15 @@
   .dot{width:10px;height:10px;border-radius:50%;background:var(--live);flex:none}
   .card:disabled .dot{background:var(--off)}
 
+  .card.off .dot{background:var(--off)}
+  .offline{position:absolute;inset:0;display:grid;place-items:center;background:#0B0806;color:var(--muted);text-align:center;padding:16px}
+  .offline img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .offline strong{display:block;font:400 1.6rem "Instrument Serif",Georgia,serif;color:var(--ink);margin-bottom:4px}
   footer{max-width:1480px;margin:0 auto;padding:4px 20px 36px;color:var(--muted);font-size:.8rem}
 
   @media (max-width:980px){
-    .layout{grid-template-columns:1fr}
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .layout>*{min-width:0}
     .list{flex-direction:row;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
     .card{min-width:230px;scroll-snap-align:start}
     .bar .hint{margin-left:0;width:100%}
@@ -72,13 +77,37 @@
   }
   @media (max-width:560px){.stage.c2,.stage.c3{grid-template-columns:1fr}}
 
-  /* Moving logo, same sway as the maintenance page */
   .boba-oscillate-svg{transform-origin:50% 82%;animation:bobaOscillate 3.2s ease-in-out infinite}
   @keyframes bobaOscillate{
     0%,100%{transform:rotate(-7deg) translateY(0)}
     50%{transform:rotate(7deg) translateY(-1.5px)}
   }
   @media (prefers-reduced-motion:reduce){.boba-oscillate-svg{animation:none}}
+
+  @media (max-width:700px){
+    header{flex-wrap:wrap;gap:8px;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+    .brand h1{font-size:1.35rem}
+    .hdr-right{gap:8px}
+    .watching{font-size:.78rem;gap:6px}
+    .pill{min-height:44px;padding:8px 16px}
+    header .pill{min-height:40px;padding:6px 12px;font-size:.78rem}
+    .shell{padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+    .bar{gap:8px;margin-bottom:12px}
+    .bar .hint{font-size:.8rem}
+    .layout{gap:12px}
+    .list{-webkit-overflow-scrolling:touch}
+    .card{min-width:210px}
+    .lounge-foot input{font-size:16px;min-height:44px}
+    .lounge-foot button{min-height:44px}
+    .lounge-tabs button{padding:12px 10px}
+    .lounge-edit{padding:8px 14px}
+    .twitch-links{padding:12px 14px}
+    footer{padding:4px 14px calc(88px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (max-height:500px) and (orientation:landscape){
+    .stage.c1{max-width:calc((100vh - 90px) * 16 / 9);margin-inline:auto}
+    .lounge{height:calc(100vh - 24px);bottom:12px}
+  }
 </style>
 </head>
 <body>
@@ -93,7 +122,10 @@
     </svg>
     <div><h1>Boba’s Stream</h1><div class="tag" id="liveCount"></div></div>
   </div>
-  <button class="pill" id="theme" type="button"></button>
+  <div class="hdr-right">
+    <span class="watching" id="watching" hidden><i aria-hidden="true"></i><b id="watchCount">1</b> watching</span>
+    <button class="pill" id="theme" type="button"></button>
+  </div>
 </header>
 
 <div class="shell">
@@ -112,7 +144,7 @@
     </aside>
   </div>
 </div>
-<footer>Welcome to Boba's Stream. View livestreams by choosing cameras!</footer>
+<footer>Welcome to Boba's Stream. View Cameras to stream and watch live video!</footer>
 
 <script>
   const FEEDS = {
@@ -128,7 +160,9 @@
 
   const KEYS = Object.keys(FEEDS);
   const url = k => (CAM_LINKS[k] || "").trim();
-  const avail = KEYS.filter(k => url(k));
+  let ONLINE = {}, OFFLINE_IMG = "", OFFLINE_IMGS = {}, CFG_VER = Date.now(), touched = false;
+  const isOnline = k => !!url(k) && ONLINE[k] !== false;
+  const defaultPicks = () => { const on = KEYS.filter(isOnline); return on.length ? on : KEYS; };
 
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme");
@@ -138,8 +172,8 @@
   themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
   let mode = localStorage.getItem("boba_mode") === "grid" ? "grid" : "spotlight";
-  let spot = avail[0] || null;
-  let picked = new Set(avail.slice(0, 4));
+  let spot = defaultPicks()[0];
+  let picked = new Set(defaultPicks().slice(0, 4));
 
   function media(key, muted){
     const u = url(key); if (!u) return null;
@@ -172,13 +206,13 @@
   function render(){
     document.getElementById("mSpot").setAttribute("aria-pressed", mode === "spotlight");
     document.getElementById("mGrid").setAttribute("aria-pressed", mode === "grid");
-    document.getElementById("liveCount").textContent =
-      avail.length + (avail.length === 1 ? " camera" : " cameras") + " available";
+    const nLive = KEYS.filter(isOnline).length;
+    document.getElementById("liveCount").textContent = nLive + (nLive === 1 ? " camera" : " cameras") + " live";
     hint.textContent = mode === "spotlight"
       ? "Choose a camera to watch. One plays at a time."
       : "Choose up to 6 cameras to watch together.";
 
-    const shown = mode === "spotlight" ? (spot ? [spot] : []) : [...picked].filter(k => url(k));
+    const shown = mode === "spotlight" ? (spot ? [spot] : []) : [...picked];
     stage.className = "stage c" + (shown.length <= 1 ? 1 : shown.length <= 4 ? 2 : 3);
     stage.innerHTML = "";
     if (!shown.length) {
@@ -186,7 +220,7 @@
     }
     shown.forEach(k => {
       const cell = document.createElement("div"); cell.className = "cell";
-      const el = media(k, mode === "grid" && shown.length > 1);
+      const el = isOnline(k) ? media(k, mode === "grid" && shown.length > 1) : offlineEl(k);
       if (el) cell.appendChild(el);
       const n = document.createElement("span"); n.className = "name"; n.textContent = FEEDS[k];
       cell.appendChild(n); stage.appendChild(cell);
@@ -194,14 +228,15 @@
 
     list.innerHTML = "";
     KEYS.forEach(k => {
-      const on = !!url(k);
+      const on = isOnline(k);
       const b = document.createElement("button");
-      b.type = "button"; b.className = "card"; b.disabled = !on;
+      b.type = "button"; b.className = "card" + (on ? "" : " off");
       b.setAttribute("aria-pressed", String(mode === "spotlight" ? spot === k : picked.has(k)));
       b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="t"><b></b><small></small></span>';
       b.querySelector("b").textContent = FEEDS[k];
-      b.querySelector("small").textContent = on ? "Live now" : "Not available yet";
+      b.querySelector("small").textContent = on ? "Live now" : "Offline";
       b.onclick = () => {
+        touched = true;
         if (mode === "spotlight") spot = k;
         else if (picked.has(k)) picked.delete(k);
         else if (picked.size < 6) picked.add(k);
@@ -213,11 +248,75 @@
 
   document.getElementById("mSpot").onclick = () => { mode = "spotlight"; localStorage.setItem("boba_mode", mode); render(); };
   document.getElementById("mGrid").onclick = () => { mode = "grid"; localStorage.setItem("boba_mode", mode); render(); };
-  document.getElementById("full").onclick = () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (stage.requestFullscreen) stage.requestFullscreen();
+  const fullBtn = document.getElementById("full");
+  if (!stage.requestFullscreen && !stage.webkitRequestFullscreen) fullBtn.hidden = true;
+  fullBtn.onclick = () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
   };
+
+  function withBust(src) {
+    if (!src) return "";
+    const sep = src.includes("?") ? "&" : "?";
+    return src + sep + "v=" + CFG_VER + "&r=" + Date.now();
+  }
+
+  function offlineEl(k) {
+    const d = document.createElement("div"); d.className = "offline";
+    const baseSrc = OFFLINE_IMGS[k] || OFFLINE_IMG;
+    if (baseSrc) {
+      const i = document.createElement("img");
+      i.src = withBust(baseSrc);
+      i.alt = (FEEDS[k] || "This camera") + " is offline";
+      i.onerror = () => {
+        if (OFFLINE_IMG && baseSrc !== OFFLINE_IMG) {
+          i.onerror = () => {
+            d.innerHTML = "<span><strong>Offline</strong>This camera is not live right now.</span>";
+          };
+          i.src = withBust(OFFLINE_IMG);
+        } else {
+          d.innerHTML = "<span><strong>Offline</strong>This camera is not live right now.</span>";
+        }
+      };
+      d.appendChild(i);
+    } else {
+      const t = document.createElement("span");
+      t.innerHTML = "<strong>Offline</strong>This camera is not live right now.";
+      d.appendChild(t);
+    }
+    return d;
+  }
+
+  let lastCfg = "";
+  async function loadConfig(force = false) {
+    try {
+      const r = await fetch("/api/config?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const txt = await r.text();
+      if (!force && txt === lastCfg) return;
+      lastCfg = txt;
+      const c = JSON.parse(txt) || {};
+      CFG_VER = c.updated || Date.now();
+      Object.entries(c.cameras || {}).forEach(([k, v]) => {
+        if (!(k in FEEDS) || !v) return;
+        if (v.name) FEEDS[k] = v.name;
+        CAM_LINKS[k] = v.url || ""; ONLINE[k] = v.online !== false;
+      });
+      OFFLINE_IMG = c.offlineImage ? "/api/offline-image?cam=default" : "";
+      OFFLINE_IMGS = {};
+      KEYS.forEach(k => {
+        if (c.offlineImages && c.offlineImages[k]) {
+          OFFLINE_IMGS[k] = "/api/offline-image?cam=" + encodeURIComponent(k);
+        }
+      });
+      if (!touched) { const d = defaultPicks(); spot = d[0]; picked = new Set(d.slice(0, 4)); }
+      render();
+    } catch (e) {}
+  }
+  window.bobaRefreshConfig = () => loadConfig(true);
   render();
+  loadConfig(true);
+  setInterval(() => loadConfig(true), 30000);
 </script>
 
 <style>
@@ -248,8 +347,15 @@
   .lounge-foot input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-size:.88rem}
   .lounge-foot input:focus-visible{outline:2px solid var(--caramel)}
   .lounge-foot button{background:var(--caramel);color:var(--caramel-ink);border:0;border-radius:999px;padding:0 18px;font-weight:800}
-  @media (max-width:700px){.lounge{right:14px;bottom:calc(152px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 200px))}}
-    .conn[hidden]{display:none}
+  @media (max-width:700px){.lounge{left:14px;right:14px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));height:min(560px,calc(100vh - 140px));height:min(560px,calc(100dvh - 140px))}}
+  .hdr-right{display:flex;align-items:center;gap:12px}
+  .watching{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--muted)}
+  .watching[hidden]{display:none}
+  .watching b{color:var(--ink)}
+  .watching i{width:9px;height:9px;border-radius:50%;background:var(--live);animation:watchPulse 2.4s ease-in-out infinite}
+  @keyframes watchPulse{50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.watching i{animation:none}}
+  .conn[hidden]{display:none}
   .conn.twitch{color:#B794FF;border-color:#9146FF}
   .lounge-tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
   .lounge-tabs button{flex:1;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);
@@ -266,7 +372,7 @@
   .twitch-links a{color:var(--muted);text-decoration:none}
   .twitch-links a:hover,.twitch-links a:focus-visible{color:var(--caramel);text-decoration:underline}
   @media (prefers-reduced-motion:reduce){.lounge-slide{transition:none}}
-@media (prefers-reduced-motion:reduce){.lounge{transition:none}}
+  @media (prefers-reduced-motion:reduce){.lounge{transition:none}}
 </style>
 
 <aside class="lounge is-hidden" id="loungeChatDrawer" aria-label="Chat">
@@ -335,8 +441,15 @@
         if (err) { status.textContent = "Offline"; return; }
         status.textContent = "Online"; status.classList.add("on"); ready = true;
         const room = drone.subscribe(ROOM);
+        const wrap = document.getElementById("watching"), num = document.getElementById("watchCount");
+        let count = 1;
+        const showCount = () => { num.textContent = Math.max(1, count); wrap.hidden = false; };
+        room.on("members", m => { count = m.length; showCount(); });
+        room.on("member_join", () => { count++; showCount(); });
+        room.on("member_leave", () => { count = Math.max(1, count - 1); showCount(); });
         room.on("data", d => {
           if (!d) return;
+          if (d.type === "config_updated") { if (window.bobaRefreshConfig) window.bobaRefreshConfig(); return; }
           if (d.type === "clear") { feed.innerHTML = ""; seen.clear(); return; }
           if (d.type === "delete") { seen.delete(d.id); const el = feed.querySelector('[data-id="' + d.id + '"]'); if (el) el.remove(); return; }
           if (d.id && d.text) add(d);
@@ -358,7 +471,7 @@
 
 <script>
   (function () {
-    const TWITCH_CHAT_CHANNEL = "b0bbaazz";   // change this to your Twitch channel name
+    const TWITCH_CHAT_CHANNEL = "b0bbaazz";
     const slide = document.getElementById("loungeSlide");
     const paneT = document.getElementById("paneTwitch"), paneL = document.getElementById("paneLounge");
     const title = document.getElementById("loungeTitle"), conn = document.getElementById("chatConnStatus");
@@ -391,10 +504,8 @@
     tabL.onclick = () => go("lounge");
     tabT.onclick = () => go("twitch");
 
-    // small red dot on the Lounge tab when someone writes while you're on Twitch chat
     if (feed) new MutationObserver(() => { if (view === "twitch") tabL.classList.add("new"); }).observe(feed, { childList: true });
 
-    // keep Twitch chat in step with the light / dark toggle
     new MutationObserver(() => { if (frame.dataset.loaded) frame.src = twitchSrc(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -417,7 +528,6 @@
   .chat-fab:focus-visible{ outline:3px solid var(--ink,#E8D7C3); outline-offset:3px; }
   .chat-fab.pop{ animation:fabPop .4s cubic-bezier(.34,1.56,.64,1); }
 
-  /* soft pulse ring, only while the chat is closed */
   .fab-ring{ position:absolute; inset:-2px; border-radius:50%; border:2px solid var(--caramel,#D4944B);
     opacity:0; pointer-events:none; animation:fabRing 2.8s ease-out infinite; }
   .chat-fab.is-open .fab-ring{ animation:none; }
@@ -430,7 +540,6 @@
   .chat-fab.is-open .fab-open{ opacity:0; transform:rotate(90deg) scale(.5); }
   .chat-fab.is-open .fab-close{ opacity:1; transform:none; }
 
-  /* tapioca pearls bounce inside the bubble */
   .pearl{ animation:fabPearl 1.3s ease-in-out infinite; }
   .pearl:nth-of-type(2){ animation-delay:.18s; }
   .pearl:nth-of-type(3){ animation-delay:.36s; }
@@ -449,8 +558,8 @@
   .fab-tip.show{ opacity:1; transform:none; }
 
   @media (max-width:700px){
-    .chat-fab{ right:14px; bottom:calc(84px + env(safe-area-inset-bottom,0px)); width:56px; height:56px; }
-    .fab-tip{ right:80px; bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
+    .chat-fab{ right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); width:56px; height:56px; }
+    .fab-tip{ right:80px; bottom:calc(28px + env(safe-area-inset-bottom,0px)); }
   }
 
   @keyframes fabFloat{ 0%,100%{ transform:translateY(0) rotate(-5deg); } 50%{ transform:translateY(-3px) rotate(5deg); } }
@@ -467,7 +576,6 @@
 <button type="button" id="chatFab" class="chat-fab" aria-label="Open lounge chat" aria-controls="loungeChatDrawer" aria-expanded="false">
   <span class="fab-ring" aria-hidden="true"></span>
 
-  <!-- chat bubble with three bouncing tapioca pearls -->
   <span class="fab-icon fab-open" aria-hidden="true">
     <svg viewBox="0 0 40 40" fill="none">
       <path d="M8 6h24a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-8 6v-6H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"
@@ -517,10 +625,8 @@
       if (isOpen()) drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    // stay in sync when the chat is toggled from the top bar too
     new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ["class"] });
 
-    // unread count while the chat is closed
     if (feed) {
       new MutationObserver(muts => {
         if (isOpen()) return;
@@ -532,7 +638,6 @@
       }).observe(feed, { childList: true });
     }
 
-    // friendly hint, once per visit
     if (!sessionStorage.getItem("boba_fab_tip")) {
       setTimeout(() => {
         if (!isOpen()) { tip.classList.add("show"); setTimeout(() => tip.classList.remove("show"), 6000); }
